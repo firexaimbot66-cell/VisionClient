@@ -105,7 +105,7 @@ pub fn download_local(url: &str) -> Option<Result<Bytes, PlusError>> {
 /// from its local icons dir; materialize the embedded PNG there once.
 pub fn cover_url(id: i32) -> Option<String> {
     let bytes = vision_assets::card_art(id)?;
-    let name = format!("vision-cosmetic-{id}.png");
+    let name = format!("vision-cosmetic-v3-{id}.png");
     if let Ok(dir) = oneclient_common::paths::local_icons_dir() {
         let path = dir.join(&name);
         if !path.is_file() {
@@ -582,22 +582,22 @@ mod tests {
 
     #[test]
     fn catalog_loads_all_vision_cosmetics() {
-        assert_eq!(CATALOG.len(), 105);
+        assert_eq!(CATALOG.len(), 88);
         let all = search_store(StoreSort::Popularity, None, 200);
-        assert_eq!(all.len(), 105);
+        assert_eq!(all.len(), 88);
         assert!(all.iter().all(|item| item.final_price() == Some(0.0)));
         assert!(all.iter().all(|item| item.cover_asset_id.is_some()));
         let capes = search_store(StoreSort::Popularity, Some(CosmeticType::Cape), 100);
-        assert_eq!(capes.len(), 18);
+        assert_eq!(capes.len(), 20);
         let featured = search_store(StoreSort::Newest, None, 6);
         assert_eq!(featured.len(), 6);
     }
 
     #[test]
     fn suggest_matches_names() {
-        let hits = suggest_store("sky purr");
+        let hits = suggest_store("katana");
         assert_eq!(hits.len(), 1);
-        assert_eq!(hits[0].name, "Sky Purr Cape");
+        assert_eq!(hits[0].name, "Katana Ink Cape");
         assert!(suggest_store("").is_empty());
     }
 

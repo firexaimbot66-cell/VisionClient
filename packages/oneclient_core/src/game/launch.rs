@@ -62,7 +62,9 @@ fn apply_vision_performance_preset(
     let options_path = game_dir.join("options.txt");
     let existing = std::fs::read_to_string(&options_path).unwrap_or_default();
     apply_sodium_performance_config(game_dir, mode);
-    let merged = merge_performance_options(&existing, mode.options());
+    // User settings stay theirs: no options.txt override. FPS comes from
+    // JVM/GC tuning + Sodium performance switches.
+    let merged = existing.clone();
     if merged != existing {
         match std::fs::write(&options_path, merged) {
             Ok(()) => tracing::info!(mode = mode.label(), "applied Vision Client performance mode"),

@@ -5,21 +5,24 @@ aura recipes, models) — nothing is copied from Polyfrost/OneClient's store,
 and everything is **free for every player**: no prices, no ownership, no
 unlocks.
 
-## Catalog (105 items, 73 animated, `catalog.json`)
+## Catalog v3 (88 items, `catalog.json`)
 
-- **18 capes** (smooth HD 512x256, 12 animated) with generated textures in `assets/capes/`: Sky Purr, Vision
-  Eye, Cloud Nine, Starlight Drift, Tide Runner, Frost Whisker
-- **19 auras** with original particle recipes: Bubble Halo, Pawprint Trail,
-  Cloud Puffs, Aurora Ribbons, Snow Globe, Firefly Orbit, Starfall
-- **4 wings**: Cloud, Crystal Shard, Sky Butterfly, Mecha Jet
-- **4 hats**: Cat Ears, Sky Halo, Cloud Cap, Vision Visor
-- **6 emotes**: Friendly Wave, Purr Dance, Sit & Chill, Victory Spin,
-  Respectful Bow, Heart Hands
-- **Pets/shoulder**: Mini Vision Cat, Cloud Buddy, Snow Owl
-- **Nameplates, backpack, boots, gloves**: Sky/Cloud nameplates, Cat
-  Backpack, Cloud Step Boots, Paw Gloves
+Quality rebuild — original painted designs (regenerate with
+`generate_v3.py`), nothing copied from other cosmetic stores.
 
-See `preview.png` for the cape designs and aura colors.
+- **20 capes** (smooth HD 512x256, **8 animated** 8-frame sheets): Katana
+  Ink + Moonlight Sky (FIRE's uploaded cloaks), Aurora Veil, Galaxy Spiral,
+  Sakura Storm, Storm Lightning, Great Wave, Ember Phoenix, Soul Wisps,
+  Starfall, Dragon Moon, Wolf Moon, Royal Crown, Ocean Abyss, Sunset
+  Peaks, Frost Crystal, Void Ender, Golden Sun, Forest Spirit, Crimson Torii
+- **16 auras** with particle recipes: Fire Ring, Soul Flames, Ender Drift,
+  Heart Orbit, Snow Globe, Sakura Drift, Music Notes, Lightning, Bubble
+  Halo, Starfall, Smoke Veil, Magic Runes, Rain Cloud, Leaf Swirl, Glow
+  Dust, Dragon Breath
+- **8 wings, 8 hats, 10 emotes, 6 pets, 4 glasses, 4 nameplates,
+  3 shoulder, 3 backpack, 3 boots, 3 gloves**
+
+See `preview.png` for the cape designs.
 
 ## Pieces
 
@@ -29,7 +32,7 @@ See `preview.png` for the cape designs and aura colors.
 | `backend/server.js` (equip/sync API, zero dependencies) | ✅ done + tested |
 | `mod/` Fabric mod (aura rendering + outfit sync) | 🟡 starter source — compile against the shipped MC version, test in-game |
 | Cape/wings/hat 3D model rendering in the mod | ⏳ next step |
-| Wardrobe UI reading this catalog instead of Polyfrost's store | ⏳ next step |
+| Wardrobe UI reading this catalog instead of Polyfrost's store | ✅ done (polyplus vision.rs) |
 
 ## Backend
 

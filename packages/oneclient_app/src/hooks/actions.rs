@@ -2632,13 +2632,6 @@ async fn launch(actions: &Actions, cluster_id: ClusterId, extra_jvm_arg: Option<
         }
     };
 
-    // Vision Client: ask Ultra Performance / Performance / Quality on
-    // every launch (invite joins keep the saved mode).
-    if !crate::performance_prompt::choose_before_launch(actions, extra_jvm_arg.is_none()).await {
-        events.game_stage(cluster_id, oneclient_events::LaunchStage::Exited);
-        return;
-    }
-
     let was_signed_out = chosen.needs_sign_in();
 
     let account = match state.auth.account_for_launch(chosen.id).await {

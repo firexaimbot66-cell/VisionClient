@@ -65,6 +65,13 @@ public class VisionCosmeticsClient implements ClientModInitializer {
             case "moon" -> ParticleTypes.GLOW;
             case "crystal" -> ParticleTypes.END_ROD;
             case "leaf" -> ParticleTypes.FALLING_LEAVES; // custom sprites: register own particle types
+            case "fire" -> ParticleTypes.FLAME;
+            case "soul" -> ParticleTypes.SOUL_FIRE_FLAME;
+            case "ender" -> ParticleTypes.PORTAL;
+            case "smoke" -> ParticleTypes.CAMPFIRE_COSY_SMOKE;
+            case "rune" -> ParticleTypes.ENCHANT;
+            case "rain" -> ParticleTypes.FALLING_WATER;
+            case "dragon_breath" -> ParticleTypes.DRAGON_BREATH;
             default -> ParticleTypes.END_ROD;  // "glow"
         };
     }
