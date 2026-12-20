@@ -546,7 +546,11 @@ impl ChatState {
     }
 
     fn merge_conversations(&mut self, summaries: Vec<GroupSummary>) {
-        for summary in summaries {
+        // Vision Client: group chats are permanently removed; DMs/party only.
+        for summary in summaries
+            .into_iter()
+            .filter(|summary| summary.kind != oneclient_polyplus::GroupKind::Group)
+        {
             let conversation = ChatConversation::from(summary);
             match self
                 .conversations
@@ -571,7 +575,11 @@ impl ChatState {
             .filter(|id| !kept.contains(id))
             .collect();
 
-        self.conversations = summaries.into_iter().map(ChatConversation::from).collect();
+        self.conversations = summaries
+            .into_iter()
+            .filter(|summary| summary.kind != oneclient_polyplus::GroupKind::Group)
+            .map(ChatConversation::from)
+            .collect();
         for group_id in gone {
             self.forget_conversation(group_id);
         }

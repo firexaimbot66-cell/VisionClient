@@ -161,6 +161,8 @@ pub fn performance_flags(
             "-XX:G1ReservePercent=20".to_string(),
             "-XX:InitiatingHeapOccupancyPercent=15".to_string(),
             "-XX:G1MixedGCCountTarget=4".to_string(),
+            "-XX:G1NewSizePercent=20".to_string(),
+            "-XX:G1MaxNewSizePercent=40".to_string(),
             "-XX:G1MixedGCLiveThresholdPercent=90".to_string(),
             "-XX:SurvivorRatio=32".to_string(),
             "-XX:MaxTenuringThreshold=1".to_string(),

@@ -95,9 +95,7 @@ impl Component for ListPane {
                 view: self.view,
             }
             .into_element(),
-            PanelTab::Groups => {
-                groups_tab(self, &q, EventHandler::new(move |_| group_open.set(true)))
-            }
+            PanelTab::Groups => chats_tab(self, &q),
             PanelTab::Special => special_tab(self, &q, special_filter),
         };
 
@@ -147,13 +145,6 @@ impl Component for ListPane {
                     .height(Size::flex(1.0))
                     .child(body),
             )
-            .maybe_child(group_open().then(|| {
-                NewGroupDialog {
-                    friends: group_friends,
-                    on_close: EventHandler::new(move |_| group_open.set(false)),
-                }
-                .into_element()
-            }))
     }
 }
 
@@ -721,7 +712,6 @@ fn tab_strip(
                     t("oneclient.chat.tabs.friends"),
                     incoming,
                 ))
-                .child(tab(PanelTab::Groups, t("oneclient.chat.tabs.groups"), 0))
                 .maybe_child(special.map(|unread| {
                     tab(PanelTab::Special, t("oneclient.chat.tabs.special"), unread)
                 })),

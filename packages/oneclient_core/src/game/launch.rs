@@ -61,11 +61,60 @@ fn apply_vision_performance_preset(
 ) {
     let options_path = game_dir.join("options.txt");
     let existing = std::fs::read_to_string(&options_path).unwrap_or_default();
+    apply_sodium_performance_config(game_dir, mode);
     let merged = merge_performance_options(&existing, mode.options());
     if merged != existing {
         match std::fs::write(&options_path, merged) {
             Ok(()) => tracing::info!(mode = mode.label(), "applied Vision Client performance mode"),
             Err(err) => tracing::warn!(%err, "could not apply performance mode to options.txt"),
+        }
+    }
+}
+
+
+/// Merge Sodium's own performance switches into config/sodium-options.json
+/// for Ultra/Performance modes (entity/block-face/fog culling, deferred
+/// chunk updates, visible-only texture animation). Quality leaves it alone.
+/// Unknown keys are preserved; Sodium ignores anything it does not know.
+fn apply_sodium_performance_config(
+    game_dir: &Path,
+    mode: crate::settings::PerformanceMode,
+) {
+    use crate::settings::PerformanceMode;
+    if mode == PerformanceMode::Quality {
+        return;
+    }
+    let config_dir = game_dir.join("config");
+    let path = config_dir.join("sodium-options.json");
+    let mut root: serde_json::Value = std::fs::read_to_string(&path)
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_else(|| serde_json::json!({}));
+    let Some(obj) = root.as_object_mut() else { return };
+    let performance = obj
+        .entry("performance")
+        .or_insert_with(|| serde_json::json!({}));
+    if let Some(perf) = performance.as_object_mut() {
+        for (key, value) in [
+            ("always_defer_chunk_updates_v2", true),
+            ("animate_only_visible_textures", true),
+            ("use_entity_culling", true),
+            ("use_fog_occlusion", true),
+            ("use_block_face_culling", true),
+            ("use_no_error_context", true),
+        ] {
+            perf.insert(key.to_string(), serde_json::json!(value));
+        }
+    }
+    let quality = obj.entry("quality").or_insert_with(|| serde_json::json!({}));
+    if let Some(q) = quality.as_object_mut() {
+        q.insert("weather_quality".into(), serde_json::json!("FAST"));
+        q.insert("leaves_quality".into(), serde_json::json!("FAST"));
+        q.insert("enable_vignette".into(), serde_json::json!(false));
+    }
+    if std::fs::create_dir_all(&config_dir).is_ok() {
+        if let Ok(text) = serde_json::to_string_pretty(&root) {
+            let _ = std::fs::write(&path, text);
         }
     }
 }
