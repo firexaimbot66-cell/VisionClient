@@ -35,7 +35,7 @@ use oneclient_common::domain::{ContentType, GraphicsBackend, ProviderId};
 use oneclient_content::packages::{LiveSync, LocalImportReport, ModLookup};
 use oneclient_core::BUNDLE_APPLY_BUDGET;
 use oneclient_core::relocate::RelocationPlan;
-use oneclient_core::settings::LauncherSettings;
+use oneclient_core::settings::{LauncherSettings, PerformanceMode};
 use oneclient_core::settings::store::{save_current_settings_and_apply, save_global_profile};
 use oneclient_db::models::ClusterId;
 use oneclient_events::{Answer, Level};
@@ -217,6 +217,16 @@ impl Actions {
             state.discord.set_enabled(updated.discord_enabled);
         }
         self.persist();
+    }
+
+    pub fn performance_mode(&self) -> PerformanceMode {
+        launcher::state()
+            .map(|state| state.settings.read().performance_mode)
+            .unwrap_or_default()
+    }
+
+    pub fn set_performance_mode(&self, mode: PerformanceMode) {
+        self.edit_settings(|next| next.performance_mode = mode);
     }
 
     /// Applies the net config before resyncing so the sync fetches the new channel
@@ -2621,6 +2631,13 @@ async fn launch(actions: &Actions, cluster_id: ClusterId, extra_jvm_arg: Option<
             return;
         }
     };
+
+    // Vision Client: ask Ultra Performance / Performance / Quality on
+    // every launch (invite joins keep the saved mode).
+    if !crate::performance_prompt::choose_before_launch(actions, extra_jvm_arg.is_none()).await {
+        events.game_stage(cluster_id, oneclient_events::LaunchStage::Exited);
+        return;
+    }
 
     let was_signed_out = chosen.needs_sign_in();
 

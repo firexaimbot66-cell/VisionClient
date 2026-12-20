@@ -149,6 +149,13 @@ pub fn performance_flags(
         // (adapted from well-known G1 client tuning; each flag is skipped if
         // the user already set it in their own launch args).
         let region_mb = if mem_max >= 4096 { 8 } else { 4 };
+        // G1MixedGCLiveThresholdPercent is experimental: unlock must come first
+        if !custom_args
+            .iter()
+            .any(|arg| arg.contains("UnlockExperimentalVMOptions"))
+        {
+            flags.push("-XX:+UnlockExperimentalVMOptions".to_string());
+        }
         for flag in [
             format!("-XX:G1HeapRegionSize={region_mb}M"),
             "-XX:G1ReservePercent=20".to_string(),

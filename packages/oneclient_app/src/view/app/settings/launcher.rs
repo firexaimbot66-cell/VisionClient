@@ -3,7 +3,9 @@ use std::path::{Path, PathBuf};
 use freya::prelude::*;
 use freya::router::RouterContext;
 use oneclient_core::relocate::RelocationPlan;
-use oneclient_core::settings::{LaunchBehaviour, LauncherSettings, data_dir};
+use oneclient_core::settings::{
+    LaunchBehaviour, LauncherSettings, PerformanceMode, data_dir,
+};
 use oneclient_core::storage::format_bytes;
 
 use super::{resettable, section_header, settings_page, settings_row};
@@ -60,6 +62,11 @@ impl Component for SettingsLauncher {
             move || v
         });
 
+        let performance_mode = use_state({
+            let v = settings.performance_mode;
+            move || v
+        });
+
         let open_game_log = use_state({
             let v = settings.open_game_log_on_launch;
             move || v
@@ -93,6 +100,7 @@ impl Component for SettingsLauncher {
             let background = *run_in_background.read();
             let tray = *show_tray_icon.read();
             let behaviour = *launch_behaviour.read();
+            let perf_mode = *performance_mode.read();
             let game_log = *open_game_log.read();
             if *first.peek() {
                 first.set(false);
@@ -105,6 +113,7 @@ impl Component for SettingsLauncher {
                 next.run_in_background = background;
                 next.show_tray_icon = tray;
                 next.launch_behaviour = behaviour;
+                next.performance_mode = perf_mode;
                 next.open_game_log_on_launch = game_log;
             });
         });
@@ -184,6 +193,16 @@ impl Component for SettingsLauncher {
             ))
             .child(settings_row(
                 IconType::Terminal,
+                "Performance mode",
+                "Asked on every launch; this is the preselected mode. Ultra Performance = maximum FPS, Performance = high FPS, Quality = best visuals.",
+                resettable(
+                    performance_mode_field(performance_mode),
+                    performance_mode,
+                    defaults.performance_mode,
+                ),
+            ))
+            .child(settings_row(
+                IconType::Terminal,
                 t("oneclient.settings.launcher.open_game_log.title"),
                 t("oneclient.settings.launcher.open_game_log.description"),
                 resettable(
@@ -232,6 +251,22 @@ fn launch_behaviour_field(mut selected: State<LaunchBehaviour>) -> impl IntoElem
         .on_select(move |idx: usize| {
             if let Some(behaviour) = LaunchBehaviour::ALL.get(idx).copied() {
                 selected.set(behaviour);
+            }
+        })
+}
+
+fn performance_mode_field(mut selected: State<PerformanceMode>) -> impl IntoElement {
+    let options: Vec<String> = PerformanceMode::ALL
+        .iter()
+        .map(|mode| mode.label().to_string())
+        .collect();
+
+    Dropdown::new(selected.read().label(), options)
+        .width(Size::px(220.))
+        .height(Size::px(34.))
+        .on_select(move |idx: usize| {
+            if let Some(mode) = PerformanceMode::ALL.get(idx).copied() {
+                selected.set(mode);
             }
         })
 }

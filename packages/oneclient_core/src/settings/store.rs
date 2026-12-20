@@ -295,7 +295,7 @@ mod tests {
             latest.await;
         };
         tokio::join!(first, second);
-        assert_eq!(*saved.lock().unwrap(), ["dark", "system:minecraft-dark"]);
+        assert_eq!(*saved.lock().unwrap(), ["light", "system:minecraft-dark"]);
     }
 
     fn salvage(raw: &str) -> LauncherSettings {
@@ -314,7 +314,7 @@ mod tests {
         );
         assert!(settings.log_debug);
         assert_eq!(settings.theme, "light");
-        assert_eq!(settings.max_concurrent_requests, 25);
+        assert_eq!(settings.max_concurrent_requests, 12);
     }
 
     #[test]

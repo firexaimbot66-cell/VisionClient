@@ -34,36 +34,20 @@ use oneclient_mc::{
 };
 
 
-/// Vision Client max-FPS preset, applied once per game directory (marker
-/// file), so players get peak FPS/smoothness out of the box on low-end PCs
-/// and can freely change settings afterwards without us overriding them.
-const VISION_PERFORMANCE_OPTIONS: &[(&str, &str)] = &[
-    ("renderDistance", "6"),
-    ("simulationDistance", "5"),
-    ("graphicsMode", "0"),
-    ("ao", "false"),
-    ("biomeBlendRadius", "0"),
-    ("entityDistanceScaling", "0.6"),
-    ("particles", "2"),
-    ("cloudStatus", "\"off\""),
-    ("maxFps", "260"),
-    ("enableVsync", "false"),
-    ("mipmapLevels", "0"),
-    ("entityShadows", "false"),
-    ("smoothLighting", "false"),
-    ("reducedDebugInfo", "true"),
-];
-
-fn merge_performance_options(existing: &str) -> String {
+/// Vision Client performance modes: merge the chosen mode's preset into
+/// `options.txt` on every launch so the picker choice actually takes
+/// effect. Keys outside the preset are left untouched; in-game changes to
+/// preset keys are overridden by the mode on the next launch.
+fn merge_performance_options(existing: &str, preset: &[(&str, &str)]) -> String {
     let mut lines: Vec<String> = existing
         .lines()
         .filter(|line| {
             let key = line.split(':').next().unwrap_or_default();
-            !VISION_PERFORMANCE_OPTIONS.iter().any(|(k, _)| *k == key)
+            !preset.iter().any(|(k, _)| *k == key)
         })
         .map(str::to_string)
         .collect();
-    for (key, value) in VISION_PERFORMANCE_OPTIONS {
+    for (key, value) in preset {
         lines.push(format!("{key}:{value}"));
     }
     let mut out = lines.join("\n");
@@ -71,16 +55,18 @@ fn merge_performance_options(existing: &str) -> String {
     out
 }
 
-fn apply_vision_performance_preset(game_dir: &Path) {
-    let marker = game_dir.join(".vision-performance-applied");
-    if marker.exists() {
-        return;
-    }
+fn apply_vision_performance_preset(
+    game_dir: &Path,
+    mode: crate::settings::PerformanceMode,
+) {
     let options_path = game_dir.join("options.txt");
     let existing = std::fs::read_to_string(&options_path).unwrap_or_default();
-    if std::fs::write(&options_path, merge_performance_options(&existing)).is_ok() {
-        let _ = std::fs::write(&marker, "vision-client performance preset v1\n");
-        tracing::info!("applied Vision Client max-FPS performance preset");
+    let merged = merge_performance_options(&existing, mode.options());
+    if merged != existing {
+        match std::fs::write(&options_path, merged) {
+            Ok(()) => tracing::info!(mode = mode.label(), "applied Vision Client performance mode"),
+            Err(err) => tracing::warn!(%err, "could not apply performance mode to options.txt"),
+        }
     }
 }
 
@@ -588,8 +574,8 @@ async fn start(
         crate::game::link_cluster_logs(&cluster, &cwd).await;
     }
 
-    // Vision Client: apply the max-FPS performance preset once per game dir.
-    apply_vision_performance_preset(&cwd);
+    // Vision Client: apply the chosen performance mode on every launch.
+    apply_vision_performance_preset(&cwd, state.settings.read().performance_mode);
 
     if matches!(cluster.mc_loader, GameLoader::Fabric | GameLoader::Ornithe) {
         crate::game::fabric::drop_stale_remapped_jars(

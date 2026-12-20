@@ -39,6 +39,106 @@ impl LaunchBehaviour {
     }
 }
 
+
+/// Vision Client performance mode, chosen in the launch picker (asked on
+/// every launch, last choice preselected) and in Settings. The preset is
+/// merged into the instance `options.txt` on every launch.
+#[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum PerformanceMode {
+    UltraPerformance,
+    #[default]
+    Performance,
+    Quality,
+}
+
+impl PerformanceMode {
+    pub const ALL: [Self; 3] = [Self::UltraPerformance, Self::Performance, Self::Quality];
+
+    #[must_use]
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::UltraPerformance => "Ultra Performance",
+            Self::Performance => "Performance",
+            Self::Quality => "Quality",
+        }
+    }
+
+    #[must_use]
+    pub fn description(self) -> &'static str {
+        match self {
+            Self::UltraPerformance => {
+                "Maximum FPS for low-end PCs: 3-chunk render distance, clouds off, minimal particles"
+            }
+            Self::Performance => {
+                "High FPS, still looks good: 8-chunk render distance, clouds on, fast graphics"
+            }
+            Self::Quality => {
+                "Best visuals: 12-chunk render distance, fancy graphics and clouds, all particles"
+            }
+        }
+    }
+
+    /// `options.txt` key/value pairs merged in on every launch. Other keys
+    /// in the file are left untouched.
+    #[must_use]
+    pub fn options(self) -> &'static [(&'static str, &'static str)] {
+        match self {
+            Self::UltraPerformance => &[
+                ("renderDistance", "3"),
+                ("simulationDistance", "4"),
+                ("graphicsMode", "0"),
+                ("particles", "2"),
+                ("cloudStatus", "\"off\""),
+                ("cloudDistance", "2"),
+                ("entityShadows", "false"),
+                ("smoothLighting", "false"),
+                ("mipmapLevels", "0"),
+                ("biomeBlendRadius", "0"),
+                ("entityDistanceScaling", "0.5"),
+                ("ao", "false"),
+                ("enableVsync", "false"),
+                ("maxFps", "260"),
+                ("reducedDebugInfo", "true"),
+            ],
+            Self::Performance => &[
+                ("renderDistance", "8"),
+                ("simulationDistance", "6"),
+                ("graphicsMode", "0"),
+                ("particles", "1"),
+                ("cloudStatus", "\"fast\""),
+                ("cloudDistance", "6"),
+                ("entityShadows", "false"),
+                ("smoothLighting", "true"),
+                ("mipmapLevels", "2"),
+                ("biomeBlendRadius", "1"),
+                ("entityDistanceScaling", "0.75"),
+                ("ao", "true"),
+                ("enableVsync", "false"),
+                ("maxFps", "260"),
+                ("reducedDebugInfo", "true"),
+            ],
+            Self::Quality => &[
+                ("renderDistance", "12"),
+                ("simulationDistance", "8"),
+                ("graphicsMode", "1"),
+                ("particles", "0"),
+                ("cloudStatus", "\"fancy\""),
+                ("cloudDistance", "12"),
+                ("entityShadows", "true"),
+                ("smoothLighting", "true"),
+                ("mipmapLevels", "4"),
+                ("biomeBlendRadius", "2"),
+                ("entityDistanceScaling", "1.0"),
+                ("ao", "true"),
+                ("enableVsync", "false"),
+                ("maxFps", "260"),
+                ("reducedDebugInfo", "true"),
+            ],
+        }
+    }
+}
+
 #[derive(Debug, Serialize, Deserialize, Clone, PartialEq, Eq, Default)]
 #[serde(default)]
 pub struct ViewState {
@@ -71,6 +171,7 @@ pub struct LauncherSettings {
     pub global_game_settings: GameSettingsProfile,
     pub allow_parallel_running_clusters: bool,
     pub launch_behaviour: LaunchBehaviour,
+    pub performance_mode: PerformanceMode,
     pub open_game_log_on_launch: bool,
     pub live_log_lines: usize,
     pub run_in_background: bool,
@@ -156,6 +257,7 @@ impl Default for LauncherSettings {
             global_game_settings: GameSettingsProfile::default_global_profile(),
             allow_parallel_running_clusters: true,
             launch_behaviour: LaunchBehaviour::default(),
+            performance_mode: PerformanceMode::default(),
             open_game_log_on_launch: true,
             live_log_lines: DEFAULT_LIVE_LOG_LINES,
             // Mac apps stay in the Dock when their window closes
