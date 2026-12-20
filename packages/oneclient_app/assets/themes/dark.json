@@ -1,0 +1,14 @@
+{
+  "name": "Vision Dark",
+  "colors": {
+    "light": false,
+    "page": "#0B1B2B",
+    "page_elevated": "#0F2438",
+    "card": "#132E47",
+    "component": "#173A59",
+    "border": "#FFFFFF26",
+    "text": "#EAF5FF",
+    "text_secondary": "#8FB4D6",
+    "accent": "#38B6FF"
+  }
+}

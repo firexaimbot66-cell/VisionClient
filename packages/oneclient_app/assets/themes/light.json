@@ -1,0 +1,14 @@
+{
+  "name": "Vision Light",
+  "colors": {
+    "light": true,
+    "page": "#EAF5FF",
+    "page_elevated": "#F5FAFF",
+    "card": "#FFFFFF",
+    "component": "#E1F0FF",
+    "border": "#B7D9F7",
+    "text": "#0F2A44",
+    "text_secondary": "#5B7A99",
+    "accent": "#1E9BFF"
+  }
+}
