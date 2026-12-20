@@ -1,0 +1,21 @@
+# Vision Client low-end performance preset.
+# Copy these lines into your instance's options.txt (or let the launcher
+# apply them) for maximum FPS on weak PCs. Render distance is the single
+# biggest FPS lever; 6 chunks still plays well on servers.
+renderDistance:6
+simulationDistance:5
+graphicsMode:0
+ao:false
+biomeBlendRadius:0
+entityDistanceScaling:0.6
+particles:2
+cloudStatus:"off"
+maxFps:260
+enableVsync:false
+mipmapLevels:0
+entityShadows:false
+smoothLighting:false
+fov:80
+guiScale:0
+fullscreen:false
+reducedDebugInfo:true

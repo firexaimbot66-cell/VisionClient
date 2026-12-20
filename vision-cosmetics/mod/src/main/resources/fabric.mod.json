@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "visioncosmetics",
+  "version": "1.0.0",
+  "name": "Vision Client Cosmetics",
+  "description": "Original free cosmetics for Vision Client: capes, auras, wings, hats, emotes, pets.",
+  "authors": ["FIRE"],
+  "license": "GPL-3.0-only",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["fun.firexcloud.visioncosmetics.VisionCosmeticsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21"
+  }
+}
