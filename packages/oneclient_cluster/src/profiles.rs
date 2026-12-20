@@ -217,7 +217,7 @@ mod tests {
             last_played: None,
             overall_played: std::time::Duration::ZERO,
             linked_modpack_hash: None,
-            kind: oneclient_db::models::ClusterKind::Vision Client,
+            kind: oneclient_db::models::ClusterKind::OneClient,
             user_created: false,
             description: None,
             tags: Vec::new(),

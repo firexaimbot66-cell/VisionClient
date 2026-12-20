@@ -612,7 +612,7 @@ mod tests {
             last_played: None,
             overall_played: std::time::Duration::ZERO,
             linked_modpack_hash: None,
-            kind: oneclient_cluster::ClusterKind::Vision Client,
+            kind: oneclient_cluster::ClusterKind::OneClient,
             user_created: true,
             description: None,
             tags: Vec::new(),

@@ -776,7 +776,7 @@ pub async fn is_launcher_owned(pool: &SqlitePool, hash: &str) -> Result<bool, sq
 		"#,
     )
     .bind(hash)
-    .bind(ClusterKind::Vision Client.as_i64())
+    .bind(ClusterKind::OneClient.as_i64())
     .fetch_one(pool)
     .await?;
 

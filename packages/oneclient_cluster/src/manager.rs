@@ -181,7 +181,7 @@ impl ClusterManager {
         global: &GameSettingsProfile,
         mut options: CreateClusterOptions,
     ) -> ClusterResult<Option<Cluster>> {
-        options.kind = ClusterKind::Vision Client;
+        options.kind = ClusterKind::OneClient;
         options.user_created = false;
 
         let _guard = self.provisioning.lock().await;

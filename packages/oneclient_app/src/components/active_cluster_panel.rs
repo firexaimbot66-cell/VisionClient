@@ -78,7 +78,7 @@ impl Component for ActiveClusterPanel {
         };
 
         let version = cluster.default_name();
-        let (title, subtitle) = if cluster.user_created && cluster.kind != ClusterKind::Vision Client {
+        let (title, subtitle) = if cluster.user_created && cluster.kind != ClusterKind::OneClient {
             (cluster.name.clone(), version)
         } else {
             let mut parts = vec!["Vision Client".to_string()];

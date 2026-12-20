@@ -30,7 +30,7 @@ impl CreateClusterOptions {
             mc_loader,
             mc_loader_version: None,
             mem_max: None,
-            kind: ClusterKind::Vision Client,
+            kind: ClusterKind::OneClient,
             user_created: false,
             modpack: false,
             description: None,

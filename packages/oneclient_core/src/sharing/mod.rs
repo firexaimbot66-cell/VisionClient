@@ -135,7 +135,7 @@ pub(crate) async fn refresh_push_state(
             return LauncherResult::Ok(());
         };
         let options = entry.push.map_or_else(
-            || ExportOptions::new(ExportMode::Vision Client),
+            || ExportOptions::new(ExportMode::OneClient),
             |push| push.options,
         );
         let push = push_state(payload, options).await?;
@@ -322,7 +322,7 @@ pub async fn share_settings_only(
     let meta = describe_payload(&payload).await?;
 
     let mut options = entry.push.as_ref().map_or_else(
-        || ExportOptions::new(crate::clusters::ExportMode::Vision Client),
+        || ExportOptions::new(crate::clusters::ExportMode::OneClient),
         |push| push.options.clone(),
     );
     options.settings = settings;
@@ -408,7 +408,7 @@ pub async fn owner_status(
     let Some(push) = entry.push else {
         return Ok(Some(OwnerStatus {
             share: entry.share,
-            options: ExportOptions::new(crate::clusters::ExportMode::Vision Client),
+            options: ExportOptions::new(crate::clusters::ExportMode::OneClient),
             content_changed: true,
             settings_changed: true,
             behind: false,

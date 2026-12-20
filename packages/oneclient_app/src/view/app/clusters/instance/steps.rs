@@ -94,7 +94,7 @@ pub fn body(wizard: Wizard, picks: &Picks) -> Element {
 fn type_step(mut wizard: Wizard, picks: &Picks) -> Element {
     let cards = [
         (
-            TypeChoice::Vision Client,
+            TypeChoice::OneClient,
             IconType::IconLogo,
             "Vision Client",
             Some(t("oneclient.clusters.instance.steps.recommended")),
@@ -663,7 +663,7 @@ fn version_controls(mut wizard: Wizard, picks: &Picks) -> Element {
                     .leading(Icon::new(IconType::SearchMd).size(14.)),
             ),
         )
-        .maybe_child((picks.choice != TypeChoice::Vision Client).then(|| {
+        .maybe_child((picks.choice != TypeChoice::OneClient).then(|| {
             rect()
                 .horizontal()
                 .cross_align(Alignment::Center)
@@ -861,7 +861,7 @@ fn list_reset_key(picks: &Picks, needle: &str) -> u64 {
     use std::hash::{Hash, Hasher};
 
     let mut hasher = std::collections::hash_map::DefaultHasher::new();
-    matches!(picks.choice, TypeChoice::Vision Client).hash(&mut hasher);
+    matches!(picks.choice, TypeChoice::OneClient).hash(&mut hasher);
     picks.versions.filter.hash(&mut hasher);
     needle.hash(&mut hasher);
     hasher.finish()

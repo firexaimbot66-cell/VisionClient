@@ -866,7 +866,7 @@ async fn take_snapshot(
     } else {
         SettingsChoice::AllExcept(left_out)
     };
-    let options = ExportOptions::new(ExportMode::Vision Client).with_setting_choice(settings);
+    let options = ExportOptions::new(ExportMode::OneClient).with_setting_choice(settings);
     export_cluster_with(state, cluster_id, &path, options, None).await?;
     let meta = sharing::describe_payload(&path).await?;
     let fingerprint = fingerprint(&path).await?;

@@ -20,7 +20,7 @@ impl ClusterKind {
 
     pub fn from_repr(value: i64) -> Option<Self> {
         match value {
-            0 => Some(Self::Vision Client),
+            0 => Some(Self::OneClient),
             1 => Some(Self::Vanilla),
             2 => Some(Self::Modded),
             _ => None,
@@ -28,11 +28,11 @@ impl ClusterKind {
     }
 
     pub fn is_isolated(self) -> bool {
-        self != Self::Vision Client
+        self != Self::OneClient
     }
 
     pub fn uses_bundles(self) -> bool {
-        self == Self::Vision Client
+        self == Self::OneClient
     }
 }
 

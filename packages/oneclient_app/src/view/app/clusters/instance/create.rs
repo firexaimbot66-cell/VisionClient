@@ -38,12 +38,12 @@ fn create_action(wizard: Wizard, picks: &Picks) -> Option<ClusterAction> {
         description: wizard.details.description_value(),
         tags: wizard.details.tags.read().clone(),
         cover_source: wizard.details.cover.read().clone(),
-        bundles: (picks.kind == ClusterKind::Vision Client && picks.bundles.loaded)
+        bundles: (picks.kind == ClusterKind::OneClient && picks.bundles.loaded)
             .then(|| picks.bundles.picked_keys()),
         require_bundles: false,
-        dedicated: picks.kind == ClusterKind::Vision Client && picks.folder == FolderChoice::Dedicated,
+        dedicated: picks.kind == ClusterKind::OneClient && picks.folder == FolderChoice::Dedicated,
         shared_group: match &picks.folder {
-            FolderChoice::Custom(group) if picks.kind == ClusterKind::Vision Client => {
+            FolderChoice::Custom(group) if picks.kind == ClusterKind::OneClient => {
                 Some(group.clone())
             }
             _ => None,
@@ -67,7 +67,7 @@ fn wizard_rail(wizard: Wizard, picks: &Picks) -> Element {
 
     let subtitle = if description.is_empty() {
         match picks.choice {
-            TypeChoice::Vision Client => match &picks.versions.chosen {
+            TypeChoice::OneClient => match &picks.versions.chosen {
                 Some(version) => format!("Vision Client · {version}"),
                 None => "Vision Client".to_string(),
             },
@@ -190,7 +190,7 @@ impl Component for CreateInstanceModal {
                 if prefilled {
                     TypeChoice::Scratch
                 } else {
-                    TypeChoice::Vision Client
+                    TypeChoice::OneClient
                 }
             }),
             version: use_state(|| prefill_version),

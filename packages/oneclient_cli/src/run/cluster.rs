@@ -245,7 +245,7 @@ impl ExportArgs {
         let mode = if self.compatible {
             ExportMode::Compatibility
         } else {
-            ExportMode::Vision Client
+            ExportMode::OneClient
         };
         Ok(ExportOptions::new(mode).with_setting_choice(self.choice(state, cluster).await?))
     }
@@ -1032,7 +1032,7 @@ async fn info(
         None => format!("{:?}", cluster.stage),
     };
     let kind = match cluster.kind {
-        ClusterKind::Vision Client => "Vision Client",
+        ClusterKind::OneClient => "Vision Client",
         ClusterKind::Vanilla => "Vanilla",
         ClusterKind::Modded => "Modded",
     };
@@ -1112,17 +1112,17 @@ async fn create(state: &Arc<LauncherState>, args: CreateArgs, out: &Output) -> a
     }
 
     let kind = match args.kind {
-        Some(Kind::Oneclient) => ClusterKind::Vision Client,
+        Some(Kind::Oneclient) => ClusterKind::OneClient,
         Some(Kind::Vanilla) => ClusterKind::Vanilla,
         Some(Kind::Modded) => ClusterKind::Modded,
         None if loader.is_modded() => ClusterKind::Modded,
         None => ClusterKind::Vanilla,
     };
-    if !args.bundles.is_empty() && kind != ClusterKind::Vision Client {
+    if !args.bundles.is_empty() && kind != ClusterKind::OneClient {
         bail!("bundles only apply to Vision Client clusters, add --kind oneclient");
     }
     let mut selected = HashSet::new();
-    if kind == ClusterKind::Vision Client {
+    if kind == ClusterKind::OneClient {
         let content = state.services.content();
         if let Err(err) = state.bundles.sync(&content).await {
             tracing::warn!("bundle catalog sync failed, using the cached one: {err:#}");
@@ -1168,7 +1168,7 @@ async fn create(state: &Arc<LauncherState>, args: CreateArgs, out: &Output) -> a
 
     let cluster = state.clusters.create(&global, options).await?;
     if args.dedicated
-        && kind == ClusterKind::Vision Client
+        && kind == ClusterKind::OneClient
         && let Err(err) = state
             .clusters
             .set_dedicated_dir(cluster.id, true, false)
