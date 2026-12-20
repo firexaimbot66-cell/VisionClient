@@ -33,6 +33,57 @@ use oneclient_mc::{
     game_files_missing, get_loader_version, resolve_minecraft_version,
 };
 
+
+/// Vision Client max-FPS preset, applied once per game directory (marker
+/// file), so players get peak FPS/smoothness out of the box on low-end PCs
+/// and can freely change settings afterwards without us overriding them.
+const VISION_PERFORMANCE_OPTIONS: &[(&str, &str)] = &[
+    ("renderDistance", "6"),
+    ("simulationDistance", "5"),
+    ("graphicsMode", "0"),
+    ("ao", "false"),
+    ("biomeBlendRadius", "0"),
+    ("entityDistanceScaling", "0.6"),
+    ("particles", "2"),
+    ("cloudStatus", "\"off\""),
+    ("maxFps", "260"),
+    ("enableVsync", "false"),
+    ("mipmapLevels", "0"),
+    ("entityShadows", "false"),
+    ("smoothLighting", "false"),
+    ("reducedDebugInfo", "true"),
+];
+
+fn merge_performance_options(existing: &str) -> String {
+    let mut lines: Vec<String> = existing
+        .lines()
+        .filter(|line| {
+            let key = line.split(':').next().unwrap_or_default();
+            !VISION_PERFORMANCE_OPTIONS.iter().any(|(k, _)| *k == key)
+        })
+        .map(str::to_string)
+        .collect();
+    for (key, value) in VISION_PERFORMANCE_OPTIONS {
+        lines.push(format!("{key}:{value}"));
+    }
+    let mut out = lines.join("\n");
+    out.push('\n');
+    out
+}
+
+fn apply_vision_performance_preset(game_dir: &Path) {
+    let marker = game_dir.join(".vision-performance-applied");
+    if marker.exists() {
+        return;
+    }
+    let options_path = game_dir.join("options.txt");
+    let existing = std::fs::read_to_string(&options_path).unwrap_or_default();
+    if std::fs::write(&options_path, merge_performance_options(&existing)).is_ok() {
+        let _ = std::fs::write(&marker, "vision-client performance preset v1\n");
+        tracing::info!("applied Vision Client max-FPS performance preset");
+    }
+}
+
 pub fn is_running(state: &LauncherState, cluster_id: i64) -> bool {
     state.games.is_running(cluster_id)
 }
@@ -536,6 +587,9 @@ async fn start(
     if !dedicated {
         crate::game::link_cluster_logs(&cluster, &cwd).await;
     }
+
+    // Vision Client: apply the max-FPS performance preset once per game dir.
+    apply_vision_performance_preset(&cwd);
 
     if matches!(cluster.mc_loader, GameLoader::Fabric | GameLoader::Ornithe) {
         crate::game::fabric::drop_stale_remapped_jars(

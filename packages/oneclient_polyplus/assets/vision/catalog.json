@@ -1,0 +1,1667 @@
+{
+  "version": 2,
+  "brand": "Vision Client",
+  "note": "All cosmetics are original Vision Client designs, smooth HD (not pixelated), many animated, and 100% free for every player.",
+  "items": [
+    {
+      "id": "cape-sky-purr",
+      "name": "Sky Purr Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/sky-purr.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-vision-eye",
+      "name": "Vision Eye Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/vision-eye.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-cloud-nine",
+      "name": "Cloud Nine Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/cloud-nine.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-starlight-drift",
+      "name": "Starlight Drift Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/starlight-drift.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-tide-runner",
+      "name": "Tide Runner Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/tide-runner.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-frost-whisker",
+      "name": "Frost Whisker Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/frost-whisker.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-aurora-flow",
+      "name": "Aurora Flow Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/aurora-flow.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-bubble-pop",
+      "name": "Bubble Pop Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/bubble-pop.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-galaxy-swirl",
+      "name": "Galaxy Swirl Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/galaxy-swirl.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-sakura-drift",
+      "name": "Sakura Drift Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/sakura-drift.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-lightning-sky",
+      "name": "Lightning Sky Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/lightning-sky.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-rainbow-mist",
+      "name": "Rainbow Mist Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/rainbow-mist.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-midnight-cat",
+      "name": "Midnight Cat Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/midnight-cat.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-candy-cloud",
+      "name": "Candy Cloud Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/candy-cloud.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-solar-heart",
+      "name": "Solar Heart Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/solar-heart.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-mint-fresh",
+      "name": "Mint Fresh Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/mint-fresh.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-violet-dream",
+      "name": "Violet Dream Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/violet-dream.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "cape-ocean-depths",
+      "name": "Ocean Depths Cape",
+      "type": "cape",
+      "description": "Original smooth HD Vision Client cape (animated).",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ocean-depths.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": true,
+      "frames": 8,
+      "fps": 8,
+      "frame_height": 256
+    },
+    {
+      "id": "aura-bubble-halo",
+      "name": "Bubble Halo Aura",
+      "type": "aura",
+      "description": "Soap bubbles orbit you in a slow halo.",
+      "price": 0,
+      "free": true,
+      "particles": {
+        "shape": "orbit",
+        "particle": "bubble",
+        "colors": [
+          "#BFE6FF",
+          "#FFFFFF"
+        ],
+        "count": 14,
+        "radius": 0.9,
+        "speed": 0.6,
+        "rise": 0.15
+      },
+      "animated": true
+    },
+    {
+      "id": "aura-pawprint-trail",
+      "name": "Pawprint Trail Aura",
+      "type": "aura",
+      "description": "Tiny glowing pawprints fade behind your steps.",
+      "price": 0,
+      "free": true,
+      "particles": {
+        "shape": "trail",
+        "particle": "paw",
+        "colors": [
+          "#38B6FF"
+        ],
+        "count": 2,
+        "radius": 0.25,
+        "speed": 0.2,
+        "rise": 0.02
+      },
+      "animated": true
+    },
+    {
+      "id": "aura-cloud-puffs",
+      "name": "Cloud Puffs Aura",
+      "type": "aura",
+      "description": "Soft white puffs drift around your feet like walking on clouds.",
+      "price": 0,
+      "free": true,
+      "particles": {
+        "shape": "ring",
+        "particle": "cloud",
+        "colors": [
+          "#FFFFFF",
+          "#EAF5FF"
+        ],
+        "count": 10,
+        "radius": 0.7,
+        "speed": 0.35,
+        "rise": 0.05
+      },
+      "animated": true
+    },
+    {
+      "id": "aura-aurora-ribbons",
+      "name": "Aurora Ribbons Aura",
+      "type": "aura",
+      "description": "Blue-green ribbons spiral upward around you.",
+      "price": 0,
+      "free": true,
+      "particles": {
+        "shape": "helix",
+        "particle": "glow",
+        "colors": [
+          "#38B6FF",
+          "#3DFFC8",
+          "#7A5CFF"
+        ],
+        "count": 22,
+        "radius": 0.65,
+        "speed": 1.1,
+        "rise": 0.35
+      },
+      "animated": true
+    },
+    {
+      "id": "aura-snow-globe",
+      "name": "Snow Globe Aura",
+      "type": "aura",
+      "description": "Gentle snow falls inside a dome around you, all year.",
+      "price": 0,
+      "free": true,
+      "particles": {
+        "shape": "dome_fall",
+        "particle": "snowflake",
+        "colors": [
+          "#FFFFFF"
+        ],
+        "count": 26,
+        "radius": 1.1,
+        "speed": 0.4,
+        "rise": -0.25
+      },
+      "animated": true
+    },
+    {
+      "id": "aura-firefly-orbit",
+      "name": "Firefly Orbit Aura",
+      "type": "aura",
+      "description": "Warm fireflies circle you in lazy figure-eights.",
+      "price": 0,
+      "free": true,
+      "particles": {
+        "shape": "figure_eight",
+        "particle": "glow",
+        "colors": [
+          "#FFE28A",
+          "#FFF6C9"
+        ],
+        "count": 12,
+        "radius": 0.85,
+        "speed": 0.8,
+        "rise": 0.1
+      },
+      "animated": true
+    },
+    {
+      "id": "aura-starfall",
+      "name": "Starfall Aura",
+      "type": "aura",
+      "description": "Tiny stars twinkle and drop from above your head.",
+      "price": 0,
+      "free": true,
+      "particles": {
+        "shape": "dome_fall",
+        "particle": "star",
+        "colors": [
+          "#FFE28A",
+          "#FFFFFF"
+        ],
+        "count": 16,
+        "radius": 0.8,
+        "speed": 0.5,
+        "rise": -0.4
+      },
+      "animated": true
+    },
+    {
+      "id": "wings-cloud",
+      "name": "Cloud Wings",
+      "type": "wings",
+      "description": "Fluffy white cloud wings that bob as you walk.",
+      "price": 0,
+      "free": true,
+      "model": "cloud_wings",
+      "colors": [
+        "#FFFFFF",
+        "#DFF2FF"
+      ],
+      "flap_speed": 0.8,
+      "animated": true
+    },
+    {
+      "id": "wings-crystal",
+      "name": "Crystal Shard Wings",
+      "type": "wings",
+      "description": "Light-blue crystal shards fan out behind you.",
+      "price": 0,
+      "free": true,
+      "model": "crystal_wings",
+      "colors": [
+        "#38B6FF",
+        "#BFE6FF"
+      ],
+      "flap_speed": 0.5,
+      "animated": true
+    },
+    {
+      "id": "wings-butterfly",
+      "name": "Sky Butterfly Wings",
+      "type": "wings",
+      "description": "Translucent sky-blue butterfly wings.",
+      "price": 0,
+      "free": true,
+      "model": "butterfly_wings",
+      "colors": [
+        "#7ACBFF",
+        "#EAF5FF"
+      ],
+      "flap_speed": 1.6,
+      "animated": true
+    },
+    {
+      "id": "wings-mecha",
+      "name": "Mecha Jet Wings",
+      "type": "wings",
+      "description": "White-and-blue jet wings with a soft blue glow trail.",
+      "price": 0,
+      "free": true,
+      "model": "mecha_wings",
+      "colors": [
+        "#FFFFFF",
+        "#1E9BFF"
+      ],
+      "flap_speed": 0.3,
+      "animated": true
+    },
+    {
+      "id": "hat-cat-ears",
+      "name": "Cat Ears",
+      "type": "hat",
+      "description": "White cat ears with light-blue insides, matching the Vision cat.",
+      "price": 0,
+      "free": true,
+      "model": "cat_ears",
+      "colors": [
+        "#FFFFFF",
+        "#BFE6FF"
+      ]
+    },
+    {
+      "id": "hat-halo",
+      "name": "Sky Halo",
+      "type": "hat",
+      "description": "A glowing light-blue halo floats above your head.",
+      "price": 0,
+      "free": true,
+      "model": "halo",
+      "colors": [
+        "#38B6FF"
+      ]
+    },
+    {
+      "id": "hat-cloud-cap",
+      "name": "Cloud Cap",
+      "type": "hat",
+      "description": "A little cloud sits on your head and rains sparkles.",
+      "price": 0,
+      "free": true,
+      "model": "cloud_cap",
+      "colors": [
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "hat-visor",
+      "name": "Vision Visor",
+      "type": "hat",
+      "description": "A futuristic light-blue visor across your eyes.",
+      "price": 0,
+      "free": true,
+      "model": "visor",
+      "colors": [
+        "#1E9BFF",
+        "#0F2A44"
+      ]
+    },
+    {
+      "id": "emote-wave",
+      "name": "Friendly Wave",
+      "type": "emote",
+      "description": "Wave hello.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 40,
+        "loop": false,
+        "parts": {
+          "right_arm": "wave"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-purr-dance",
+      "name": "Purr Dance",
+      "type": "emote",
+      "description": "A happy side-to-side cat dance.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 80,
+        "loop": true,
+        "parts": {
+          "body": "sway",
+          "arms": "paw_up_down",
+          "head": "tilt"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-sit",
+      "name": "Sit & Chill",
+      "type": "emote",
+      "description": "Sit down anywhere.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 0,
+        "loop": true,
+        "parts": {
+          "body": "sit"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-spin",
+      "name": "Victory Spin",
+      "type": "emote",
+      "description": "One full happy spin with arms up.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 30,
+        "loop": false,
+        "parts": {
+          "body": "spin_360",
+          "arms": "up"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-bow",
+      "name": "Respectful Bow",
+      "type": "emote",
+      "description": "A polite bow.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 36,
+        "loop": false,
+        "parts": {
+          "body": "bow"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-heart-hands",
+      "name": "Heart Hands",
+      "type": "emote",
+      "description": "Make a heart with your hands.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 50,
+        "loop": false,
+        "parts": {
+          "arms": "heart"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "pet-mini-cat",
+      "name": "Mini Vision Cat",
+      "type": "pet",
+      "description": "A tiny white cat follows you around.",
+      "price": 0,
+      "free": true,
+      "model": "mini_cat",
+      "colors": [
+        "#FFFFFF",
+        "#F2C9D8"
+      ]
+    },
+    {
+      "id": "pet-cloud-buddy",
+      "name": "Cloud Buddy",
+      "type": "pet",
+      "description": "A smiling mini cloud floats beside you.",
+      "price": 0,
+      "free": true,
+      "model": "cloud_buddy",
+      "colors": [
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "shoulder-snow-owl",
+      "name": "Snow Owl",
+      "type": "shoulder",
+      "description": "A small snow owl perches on your shoulder.",
+      "price": 0,
+      "free": true,
+      "model": "snow_owl",
+      "colors": [
+        "#FFFFFF",
+        "#BFE6FF"
+      ]
+    },
+    {
+      "id": "nameplate-sky",
+      "name": "Sky Nameplate",
+      "type": "nameplate",
+      "description": "Your name on a light-blue gradient plate.",
+      "price": 0,
+      "free": true,
+      "colors": [
+        "#1E9BFF",
+        "#EAF5FF"
+      ]
+    },
+    {
+      "id": "nameplate-cloud",
+      "name": "Cloud Nameplate",
+      "type": "nameplate",
+      "description": "Your name inside a soft white cloud.",
+      "price": 0,
+      "free": true,
+      "colors": [
+        "#FFFFFF",
+        "#BFE6FF"
+      ]
+    },
+    {
+      "id": "backpack-cat",
+      "name": "Cat Backpack",
+      "type": "backpack",
+      "description": "A white cat-shaped backpack.",
+      "price": 0,
+      "free": true,
+      "model": "cat_backpack",
+      "colors": [
+        "#FFFFFF",
+        "#F2C9D8"
+      ]
+    },
+    {
+      "id": "boots-cloud-step",
+      "name": "Cloud Step Boots",
+      "type": "boots",
+      "description": "Puffy cloud boots that puff when you land.",
+      "price": 0,
+      "free": true,
+      "model": "cloud_boots",
+      "colors": [
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "glove-paw",
+      "name": "Paw Gloves",
+      "type": "glove",
+      "description": "Soft paw gloves, toe beans included.",
+      "price": 0,
+      "free": true,
+      "model": "paw_gloves",
+      "colors": [
+        "#FFFFFF",
+        "#F2C9D8"
+      ]
+    },
+    {
+      "id": "aura-petal-storm",
+      "name": "Petal Storm Aura",
+      "type": "aura",
+      "description": "Pink petals swirl around you in a gentle storm.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "vortex",
+        "particle": "petal",
+        "colors": [
+          "#FFB7D5",
+          "#FF8FBE"
+        ],
+        "count": 24,
+        "radius": 0.9,
+        "speed": 1.2,
+        "rise": 0.2
+      }
+    },
+    {
+      "id": "aura-comet-tail",
+      "name": "Comet Tail Aura",
+      "type": "aura",
+      "description": "A sparkling comet circles you leaving a fading tail.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "orbit",
+        "particle": "glow",
+        "colors": [
+          "#BFE6FF",
+          "#FFFFFF"
+        ],
+        "count": 18,
+        "radius": 1.1,
+        "speed": 1.6,
+        "rise": 0.05
+      }
+    },
+    {
+      "id": "aura-rainbow-ring",
+      "name": "Rainbow Ring Aura",
+      "type": "aura",
+      "description": "A rotating rainbow ring of light at your feet.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "ring",
+        "particle": "glow",
+        "colors": [
+          "#FF5A5A",
+          "#FFAA3C",
+          "#FFE65A",
+          "#6EE682",
+          "#50AAFF",
+          "#AA6EFF"
+        ],
+        "count": 24,
+        "radius": 0.85,
+        "speed": 1.0,
+        "rise": 0.03
+      }
+    },
+    {
+      "id": "aura-music-notes",
+      "name": "Music Notes Aura",
+      "type": "aura",
+      "description": "Musical notes float up around you.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "rise",
+        "particle": "note",
+        "colors": [
+          "#38B6FF",
+          "#AA6EFF"
+        ],
+        "count": 10,
+        "radius": 0.6,
+        "speed": 0.7,
+        "rise": 0.45
+      }
+    },
+    {
+      "id": "aura-lightning-sparks",
+      "name": "Lightning Sparks Aura",
+      "type": "aura",
+      "description": "Electric sparks crackle around you.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "burst",
+        "particle": "spark",
+        "colors": [
+          "#FFE65A",
+          "#FFFFFF"
+        ],
+        "count": 16,
+        "radius": 0.7,
+        "speed": 1.8,
+        "rise": 0.1
+      }
+    },
+    {
+      "id": "aura-heart-orbit",
+      "name": "Heart Orbit Aura",
+      "type": "aura",
+      "description": "Little hearts orbit you, pulsing softly.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "orbit",
+        "particle": "heart",
+        "colors": [
+          "#FF8FBE",
+          "#FFC2D9"
+        ],
+        "count": 10,
+        "radius": 0.8,
+        "speed": 0.9,
+        "rise": 0.12
+      }
+    },
+    {
+      "id": "aura-moon-phase",
+      "name": "Moon Phase Aura",
+      "type": "aura",
+      "description": "Tiny moons cycle through their phases above you.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "orbit",
+        "particle": "moon",
+        "colors": [
+          "#FFF0BE"
+        ],
+        "count": 8,
+        "radius": 0.75,
+        "speed": 0.5,
+        "rise": 0.05
+      }
+    },
+    {
+      "id": "aura-crystal-shards",
+      "name": "Crystal Shards Aura",
+      "type": "aura",
+      "description": "Light-blue crystal shards hover and spin around you.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "orbit",
+        "particle": "crystal",
+        "colors": [
+          "#38B6FF",
+          "#BFE6FF"
+        ],
+        "count": 9,
+        "radius": 0.95,
+        "speed": 0.7,
+        "rise": 0.08
+      }
+    },
+    {
+      "id": "aura-bubble-rise",
+      "name": "Bubble Rise Aura",
+      "type": "aura",
+      "description": "Bubbles stream upward all around you.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "rise",
+        "particle": "bubble",
+        "colors": [
+          "#BFE6FF",
+          "#FFFFFF"
+        ],
+        "count": 20,
+        "radius": 0.7,
+        "speed": 0.8,
+        "rise": 0.6
+      }
+    },
+    {
+      "id": "aura-leaf-swirl",
+      "name": "Leaf Swirl Aura",
+      "type": "aura",
+      "description": "Green leaves dance in a spiral.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "helix",
+        "particle": "leaf",
+        "colors": [
+          "#6EE682",
+          "#2FBF71"
+        ],
+        "count": 18,
+        "radius": 0.8,
+        "speed": 1.0,
+        "rise": 0.3
+      }
+    },
+    {
+      "id": "aura-frost-breath",
+      "name": "Frost Breath Aura",
+      "type": "aura",
+      "description": "Cold mist curls around your feet.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "ring",
+        "particle": "cloud",
+        "colors": [
+          "#DFF4FF",
+          "#FFFFFF"
+        ],
+        "count": 14,
+        "radius": 0.75,
+        "speed": 0.45,
+        "rise": 0.02
+      }
+    },
+    {
+      "id": "aura-sunbeam",
+      "name": "Sunbeam Aura",
+      "type": "aura",
+      "description": "Warm golden rays of light fall around you.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "shape": "dome_fall",
+        "particle": "glow",
+        "colors": [
+          "#FFE28A",
+          "#FFF6C9"
+        ],
+        "count": 18,
+        "radius": 1.0,
+        "speed": 0.6,
+        "rise": -0.35
+      }
+    },
+    {
+      "id": "wings-phoenix",
+      "name": "Phoenix Wings",
+      "type": "wings",
+      "description": "Fiery animated phoenix wings with ember trails.",
+      "price": 0,
+      "free": true,
+      "model": "phoenix_wings",
+      "colors": [
+        "#FF8A3C",
+        "#FFD23C"
+      ],
+      "flap_speed": 1.1,
+      "animated": true
+    },
+    {
+      "id": "wings-frost-dragon",
+      "name": "Frost Dragon Wings",
+      "type": "wings",
+      "description": "Icy dragon wings that shed snow as they flap.",
+      "price": 0,
+      "free": true,
+      "model": "frost_dragon_wings",
+      "colors": [
+        "#BFE6FF",
+        "#38B6FF"
+      ],
+      "flap_speed": 0.7,
+      "animated": true
+    },
+    {
+      "id": "wings-rainbow",
+      "name": "Rainbow Wings",
+      "type": "wings",
+      "description": "Soft rainbow-gradient wings.",
+      "price": 0,
+      "free": true,
+      "model": "rainbow_wings",
+      "colors": [
+        "#FF5A5A",
+        "#FFE65A",
+        "#50AAFF",
+        "#AA6EFF"
+      ],
+      "flap_speed": 1.0,
+      "animated": true
+    },
+    {
+      "id": "wings-moon-bat",
+      "name": "Moon Bat Wings",
+      "type": "wings",
+      "description": "Dark bat wings with a moon glow edge.",
+      "price": 0,
+      "free": true,
+      "model": "bat_wings",
+      "colors": [
+        "#2A2A4A",
+        "#FFF0BE"
+      ],
+      "flap_speed": 1.4,
+      "animated": true
+    },
+    {
+      "id": "wings-fairy-glow",
+      "name": "Fairy Glow Wings",
+      "type": "wings",
+      "description": "Translucent glowing fairy wings.",
+      "price": 0,
+      "free": true,
+      "model": "fairy_wings",
+      "colors": [
+        "#C9F7FF",
+        "#FFFFFF"
+      ],
+      "flap_speed": 2.2,
+      "animated": true
+    },
+    {
+      "id": "wings-steampunk",
+      "name": "Steampunk Wings",
+      "type": "wings",
+      "description": "Brass-and-leather mechanical wings.",
+      "price": 0,
+      "free": true,
+      "model": "steampunk_wings",
+      "colors": [
+        "#B08A4A",
+        "#6B4A2A"
+      ],
+      "flap_speed": 0.5,
+      "animated": true
+    },
+    {
+      "id": "hat-sky-crown",
+      "name": "Sky Crown",
+      "type": "hat",
+      "description": "A floating crown of light-blue crystal.",
+      "price": 0,
+      "free": true,
+      "model": "sky_crown",
+      "colors": [
+        "#38B6FF",
+        "#FFE65A"
+      ],
+      "animated": true
+    },
+    {
+      "id": "hat-flower-crown",
+      "name": "Flower Crown",
+      "type": "hat",
+      "description": "A ring of soft pink and white flowers.",
+      "price": 0,
+      "free": true,
+      "model": "flower_crown",
+      "colors": [
+        "#FFB7D5",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "hat-headphones",
+      "name": "Vision Headphones",
+      "type": "hat",
+      "description": "White headphones with glowing blue rings.",
+      "price": 0,
+      "free": true,
+      "model": "headphones",
+      "colors": [
+        "#FFFFFF",
+        "#1E9BFF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "hat-wizard-star",
+      "name": "Wizard Star Hat",
+      "type": "hat",
+      "description": "A deep-blue wizard hat with twinkling stars.",
+      "price": 0,
+      "free": true,
+      "model": "wizard_hat",
+      "colors": [
+        "#2A3A8A",
+        "#FFE65A"
+      ],
+      "animated": true
+    },
+    {
+      "id": "hat-bunny-ears",
+      "name": "Bunny Ears",
+      "type": "hat",
+      "description": "Long white bunny ears that flop as you run.",
+      "price": 0,
+      "free": true,
+      "model": "bunny_ears",
+      "colors": [
+        "#FFFFFF",
+        "#FFC2D9"
+      ],
+      "animated": true
+    },
+    {
+      "id": "hat-umbrella",
+      "name": "Mini Umbrella Hat",
+      "type": "hat",
+      "description": "A tiny light-blue umbrella keeps the rain off.",
+      "price": 0,
+      "free": true,
+      "model": "umbrella_hat",
+      "colors": [
+        "#38B6FF",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "glasses-star",
+      "name": "Star Shades",
+      "type": "glasses",
+      "description": "Star-shaped golden sunglasses.",
+      "price": 0,
+      "free": true,
+      "model": "star_shades",
+      "colors": [
+        "#FFE65A"
+      ]
+    },
+    {
+      "id": "glasses-heart",
+      "name": "Heart Shades",
+      "type": "glasses",
+      "description": "Pink heart-shaped sunglasses.",
+      "price": 0,
+      "free": true,
+      "model": "heart_shades",
+      "colors": [
+        "#FF8FBE"
+      ]
+    },
+    {
+      "id": "glasses-cyber",
+      "name": "Cyber Glasses",
+      "type": "glasses",
+      "description": "Glowing blue cyber glasses.",
+      "price": 0,
+      "free": true,
+      "model": "cyber_glasses",
+      "colors": [
+        "#1E9BFF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "glasses-round",
+      "name": "Round Scholar Glasses",
+      "type": "glasses",
+      "description": "Classic round glasses.",
+      "price": 0,
+      "free": true,
+      "model": "round_glasses",
+      "colors": [
+        "#0F2A44"
+      ]
+    },
+    {
+      "id": "emote-clap",
+      "name": "Clap",
+      "type": "emote",
+      "description": "Clap your hands.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 40,
+        "loop": true,
+        "parts": {
+          "arms": "clap"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-laugh",
+      "name": "Laugh",
+      "type": "emote",
+      "description": "Throw your head back laughing.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 50,
+        "loop": true,
+        "parts": {
+          "head": "back",
+          "body": "shake"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-sleep",
+      "name": "Sleepy",
+      "type": "emote",
+      "description": "Lie down for a nap with Zzz particles.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 0,
+        "loop": true,
+        "parts": {
+          "body": "lie"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-pushups",
+      "name": "Push-Ups",
+      "type": "emote",
+      "description": "Drop and give me twenty.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 60,
+        "loop": true,
+        "parts": {
+          "body": "pushup"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-backflip",
+      "name": "Backflip",
+      "type": "emote",
+      "description": "A clean backflip.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 24,
+        "loop": false,
+        "parts": {
+          "body": "backflip"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-tpose",
+      "name": "T-Pose",
+      "type": "emote",
+      "description": "Assert dominance.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 0,
+        "loop": true,
+        "parts": {
+          "arms": "tpose"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-dab",
+      "name": "Dab",
+      "type": "emote",
+      "description": "Hit the dab.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 30,
+        "loop": false,
+        "parts": {
+          "arms": "dab",
+          "head": "tuck"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "emote-cheer",
+      "name": "Cheer",
+      "type": "emote",
+      "description": "Jump and cheer with both arms up.",
+      "price": 0,
+      "free": true,
+      "animation": {
+        "duration_ticks": 44,
+        "loop": true,
+        "parts": {
+          "body": "jump",
+          "arms": "up"
+        }
+      },
+      "animated": true
+    },
+    {
+      "id": "pet-baby-dragon",
+      "name": "Baby Dragon",
+      "type": "pet",
+      "description": "A tiny sky-blue dragon flaps after you.",
+      "price": 0,
+      "free": true,
+      "model": "baby_dragon",
+      "colors": [
+        "#38B6FF",
+        "#BFE6FF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "pet-penguin",
+      "name": "Penguin Pal",
+      "type": "pet",
+      "description": "A waddling penguin follows you.",
+      "price": 0,
+      "free": true,
+      "model": "penguin",
+      "colors": [
+        "#0F2A44",
+        "#FFFFFF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "pet-fox",
+      "name": "Snow Fox",
+      "type": "pet",
+      "description": "A white fox trots beside you.",
+      "price": 0,
+      "free": true,
+      "model": "snow_fox",
+      "colors": [
+        "#FFFFFF",
+        "#FFC2D9"
+      ],
+      "animated": true
+    },
+    {
+      "id": "pet-axolotl",
+      "name": "Axolotl Buddy",
+      "type": "pet",
+      "description": "A pink axolotl swims through the air beside you.",
+      "price": 0,
+      "free": true,
+      "model": "axolotl",
+      "colors": [
+        "#FFB7D5"
+      ],
+      "animated": true
+    },
+    {
+      "id": "pet-robot",
+      "name": "Mini Robot",
+      "type": "pet",
+      "description": "A hovering white robot with a blue eye.",
+      "price": 0,
+      "free": true,
+      "model": "mini_robot",
+      "colors": [
+        "#FFFFFF",
+        "#1E9BFF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "pet-ghost",
+      "name": "Friendly Ghost",
+      "type": "pet",
+      "description": "A shy little ghost floats behind you.",
+      "price": 0,
+      "free": true,
+      "model": "ghost",
+      "colors": [
+        "#FFFFFF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "shoulder-parrot",
+      "name": "Sky Parrot",
+      "type": "shoulder",
+      "description": "A blue parrot perches and squawks.",
+      "price": 0,
+      "free": true,
+      "model": "parrot",
+      "colors": [
+        "#38B6FF",
+        "#FFE65A"
+      ],
+      "animated": true
+    },
+    {
+      "id": "shoulder-frog",
+      "name": "Tiny Frog",
+      "type": "shoulder",
+      "description": "A tiny frog sits on your shoulder.",
+      "price": 0,
+      "free": true,
+      "model": "frog",
+      "colors": [
+        "#6EE682"
+      ]
+    },
+    {
+      "id": "shoulder-butterfly",
+      "name": "Butterfly Friend",
+      "type": "shoulder",
+      "description": "A butterfly rests on your shoulder, wings fluttering.",
+      "price": 0,
+      "free": true,
+      "model": "butterfly",
+      "colors": [
+        "#7ACBFF",
+        "#FFB7D5"
+      ],
+      "animated": true
+    },
+    {
+      "id": "backpack-rocket",
+      "name": "Rocket Backpack",
+      "type": "backpack",
+      "description": "A toy rocket backpack with animated flame.",
+      "price": 0,
+      "free": true,
+      "model": "rocket_backpack",
+      "colors": [
+        "#FFFFFF",
+        "#FF8A3C"
+      ],
+      "animated": true
+    },
+    {
+      "id": "backpack-cloud",
+      "name": "Cloud Backpack",
+      "type": "backpack",
+      "description": "A fluffy cloud backpack.",
+      "price": 0,
+      "free": true,
+      "model": "cloud_backpack",
+      "colors": [
+        "#FFFFFF"
+      ]
+    },
+    {
+      "id": "backpack-turtle",
+      "name": "Turtle Shell Backpack",
+      "type": "backpack",
+      "description": "A green turtle shell backpack.",
+      "price": 0,
+      "free": true,
+      "model": "turtle_backpack",
+      "colors": [
+        "#2FBF71",
+        "#BFE6C9"
+      ]
+    },
+    {
+      "id": "boots-rocket",
+      "name": "Rocket Boots",
+      "type": "boots",
+      "description": "Boots with little animated jet flames.",
+      "price": 0,
+      "free": true,
+      "model": "rocket_boots",
+      "colors": [
+        "#FFFFFF",
+        "#FF8A3C"
+      ],
+      "animated": true
+    },
+    {
+      "id": "boots-ice",
+      "name": "Ice Skate Boots",
+      "type": "boots",
+      "description": "Glowing ice boots that leave a frost trail.",
+      "price": 0,
+      "free": true,
+      "model": "ice_boots",
+      "colors": [
+        "#BFE6FF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "boots-rainbow",
+      "name": "Rainbow Boots",
+      "type": "boots",
+      "description": "Rainbow gradient boots.",
+      "price": 0,
+      "free": true,
+      "model": "rainbow_boots",
+      "colors": [
+        "#FF5A5A",
+        "#50AAFF",
+        "#AA6EFF"
+      ]
+    },
+    {
+      "id": "glove-boxing",
+      "name": "Boxing Gloves",
+      "type": "glove",
+      "description": "Big red boxing gloves.",
+      "price": 0,
+      "free": true,
+      "model": "boxing_gloves",
+      "colors": [
+        "#FF5A5A"
+      ]
+    },
+    {
+      "id": "glove-crystal",
+      "name": "Crystal Gloves",
+      "type": "glove",
+      "description": "Light-blue crystal gloves.",
+      "price": 0,
+      "free": true,
+      "model": "crystal_gloves",
+      "colors": [
+        "#38B6FF",
+        "#BFE6FF"
+      ]
+    },
+    {
+      "id": "glove-golden",
+      "name": "Golden Gloves",
+      "type": "glove",
+      "description": "Shiny golden gloves.",
+      "price": 0,
+      "free": true,
+      "model": "golden_gloves",
+      "colors": [
+        "#FFE65A"
+      ]
+    },
+    {
+      "id": "nameplate-rainbow",
+      "name": "Rainbow Nameplate",
+      "type": "nameplate",
+      "description": "Your name on an animated rainbow plate.",
+      "price": 0,
+      "free": true,
+      "colors": [
+        "#FF5A5A",
+        "#FFE65A",
+        "#50AAFF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "nameplate-galaxy",
+      "name": "Galaxy Nameplate",
+      "type": "nameplate",
+      "description": "Your name among the stars.",
+      "price": 0,
+      "free": true,
+      "colors": [
+        "#2A2A6A",
+        "#AA6EFF"
+      ],
+      "animated": true
+    },
+    {
+      "id": "nameplate-mint",
+      "name": "Mint Nameplate",
+      "type": "nameplate",
+      "description": "Fresh mint gradient plate.",
+      "price": 0,
+      "free": true,
+      "colors": [
+        "#6EE6C8",
+        "#EFFFF8"
+      ]
+    },
+    {
+      "id": "nameplate-sunset",
+      "name": "Sunset Nameplate",
+      "type": "nameplate",
+      "description": "Warm sunset gradient plate.",
+      "price": 0,
+      "free": true,
+      "colors": [
+        "#FF8A3C",
+        "#FF8FBE"
+      ]
+    }
+  ]
+}

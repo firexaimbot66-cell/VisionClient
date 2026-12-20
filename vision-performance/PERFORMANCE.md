@@ -24,6 +24,8 @@ between unplayable and smooth, and often close to double vs vanilla defaults.
 
 ## In-game settings preset
 
+Applied automatically once per game directory on launch (marker file `.vision-performance-applied`); change anything afterwards and it stays changed.
+
 `options-lowend.txt` in this folder: render distance 6, fast graphics,
 minimal particles, clouds/entity shadows/smooth lighting off, VSync off,
 unlimited FPS cap. Balanced preset: render distance 8-10, particles

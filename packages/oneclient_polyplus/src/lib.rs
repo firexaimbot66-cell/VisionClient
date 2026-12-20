@@ -6,6 +6,8 @@ mod packets;
 pub mod party;
 mod rest;
 mod session;
+pub mod vision;
+pub mod vision_assets;
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};

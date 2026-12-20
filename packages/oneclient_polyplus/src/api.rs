@@ -186,7 +186,7 @@ pub enum SkinModel {
     Slim,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SkinInfo {
     pub id: i32,
     pub name: String,
@@ -205,7 +205,7 @@ pub struct SkinList {
     pub limit: u64,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct OutfitInfo {
     pub id: i32,
     pub name: String,
@@ -381,20 +381,20 @@ pub(crate) async fn json_authorized<T: DeserializeOwned>(
 }
 
 pub async fn fetch_player(account: &MinecraftAccount) -> Result<PlayerCosmetics, PlusError> {
-    json_authorized(account, Method::GET, "/cosmetics/player", None).await
+    // Vision Client: our own free cosmetics, owned by everyone, served locally.
+    Ok(crate::vision::fetch_player(account))
 }
 
 pub async fn set_equipped(
     account: &MinecraftAccount,
     changes: &HashMap<BodySlot, Option<i32>>,
 ) -> Result<(), PlusError> {
-    let body = serde_json::json!({ "equipped": changes });
-    send_authorized(account, Method::PUT, "/cosmetics/player", Some(&body)).await?;
+    crate::vision::set_equipped(account, changes);
     Ok(())
 }
 
 pub async fn list_outfits(account: &MinecraftAccount) -> Result<OutfitList, PlusError> {
-    json_authorized(account, Method::GET, "/outfits", None).await
+    Ok(crate::vision::list_outfits(account))
 }
 
 pub async fn create_outfit(
@@ -403,12 +403,12 @@ pub async fn create_outfit(
     mojang_cape_id: Option<&str>,
     particle_color: Option<i32>,
 ) -> Result<OutfitInfo, PlusError> {
-    let body = serde_json::json!({
-        "skin_id": skin_id,
-        "mojang_cape_id": mojang_cape_id,
-        "particle_color": particle_color,
-    });
-    json_authorized(account, Method::POST, "/outfits", Some(&body)).await
+    Ok(crate::vision::create_outfit(
+        account,
+        skin_id,
+        mojang_cape_id,
+        particle_color,
+    ))
 }
 
 pub async fn update_outfit(
@@ -416,27 +416,20 @@ pub async fn update_outfit(
     id: i32,
     changes: &OutfitUpdate,
 ) -> Result<OutfitInfo, PlusError> {
-    let body = serde_json::json!(changes);
-    json_authorized(
-        account,
-        Method::PATCH,
-        &format!("/outfits/{id}"),
-        Some(&body),
-    )
-    .await
+    crate::vision::update_outfit(account, id, changes)
 }
 
 pub async fn delete_outfit(account: &MinecraftAccount, id: i32) -> Result<(), PlusError> {
-    send_authorized(account, Method::DELETE, &format!("/outfits/{id}"), None).await?;
+    crate::vision::delete_outfit(account, id);
     Ok(())
 }
 
 pub async fn apply_outfit(account: &MinecraftAccount, id: i32) -> Result<AppliedOutfit, PlusError> {
-    json_authorized(account, Method::POST, &format!("/outfits/{id}/apply"), None).await
+    crate::vision::apply_outfit(account, id)
 }
 
 pub async fn list_skins(account: &MinecraftAccount) -> Result<SkinList, PlusError> {
-    json_authorized(account, Method::GET, "/skins", None).await
+    Ok(crate::vision::list_skins(account))
 }
 
 pub async fn add_skin(
@@ -445,12 +438,7 @@ pub async fn add_skin(
     model: SkinModel,
     name: Option<&str>,
 ) -> Result<SkinInfo, PlusError> {
-    let body = serde_json::json!({
-        "texture_hash": texture_hash,
-        "model": model,
-        "name": name,
-    });
-    json_authorized(account, Method::POST, "/skins", Some(&body)).await
+    Ok(crate::vision::add_skin(account, texture_hash, model, name))
 }
 
 pub async fn update_skin(
@@ -458,21 +446,18 @@ pub async fn update_skin(
     id: i32,
     changes: &serde_json::Value,
 ) -> Result<SkinInfo, PlusError> {
-    json_authorized(
-        account,
-        Method::PATCH,
-        &format!("/skins/{id}"),
-        Some(changes),
-    )
-    .await
+    crate::vision::update_skin(account, id, changes)
 }
 
 pub async fn delete_skin(account: &MinecraftAccount, id: i32) -> Result<(), PlusError> {
-    send_authorized(account, Method::DELETE, &format!("/skins/{id}"), None).await?;
+    crate::vision::delete_skin(account, id);
     Ok(())
 }
 
 pub async fn download(url: &str) -> Result<Bytes, PlusError> {
+    if let Some(local) = crate::vision::download_local(url) {
+        return local;
+    }
     let response = client()?.get(url).timeout(DOWNLOAD_TIMEOUT).send().await?;
     if !response.status().is_success() {
         return Err(PlusError::Api {
@@ -748,6 +733,7 @@ impl StoreItem {
     }
 }
 
+#[allow(dead_code)] // Polyfrost store shape, kept for reference
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 struct StoreSearch {
     #[serde(default)]
@@ -766,6 +752,7 @@ pub struct StoreSuggestion {
     pub cover_asset_id: Option<i32>,
 }
 
+#[allow(dead_code)] // Polyfrost store shape, kept for reference
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 struct SuggestResponse {
     #[serde(default)]
@@ -805,6 +792,7 @@ impl BundleInfo {
     }
 }
 
+#[allow(dead_code)] // Polyfrost store shape, kept for reference
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 struct BundleSearch {
     #[serde(default)]
@@ -838,6 +826,7 @@ pub struct Transaction {
     pub currency: Option<String>,
 }
 
+#[allow(dead_code)]
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 struct Transactions {
     #[serde(default)]
@@ -860,6 +849,11 @@ impl StoreSort {
 }
 
 pub fn asset_url(id: i32) -> String {
+    if crate::vision::is_vision_id(id)
+        && let Some(url) = crate::vision::cover_url(id)
+    {
+        return url;
+    }
     format!("{}/asset/{id}", base_url())
 }
 
@@ -894,55 +888,28 @@ pub async fn search_store(
     kind: Option<CosmeticType>,
     per_page: u32,
 ) -> Result<Vec<StoreItem>, PlusError> {
-    let mut query = vec![
-        ("page", "1".to_string()),
-        ("nb", per_page.clamp(1, 100).to_string()),
-        ("sort", sort.as_str().to_string()),
-    ];
-    if let Some(kind) = kind
-        && let Ok(serde_json::Value::String(name)) = serde_json::to_value(kind)
-    {
-        query.push(("types", name));
-    }
-    Ok(get_public::<StoreSearch>("/cosmetics/search", &query)
-        .await?
-        .results)
+    Ok(crate::vision::search_store(sort, kind, per_page))
 }
 
 /// Best store matches for `text` while typing, up to 5
 pub async fn suggest_store(text: &str) -> Result<Vec<StoreSuggestion>, PlusError> {
-    Ok(
-        get_public::<SuggestResponse>("/cosmetics/suggest", &[("text", text.to_string())])
-            .await?
-            .cosmetics,
-    )
+    Ok(crate::vision::suggest_store(text))
 }
 
-pub async fn search_bundles(per_page: u32) -> Result<Vec<BundleInfo>, PlusError> {
-    let query = [("nb", per_page.clamp(1, 100).to_string())];
-    Ok(get_public::<BundleSearch>("/bundles/search", &query)
-        .await?
-        .bundles)
+pub async fn search_bundles(_per_page: u32) -> Result<Vec<BundleInfo>, PlusError> {
+    Ok(crate::vision::search_bundles())
 }
 
-pub async fn store_product_id(id: i32) -> Result<Option<String>, PlusError> {
-    Ok(
-        get_public::<StoreView>(&format!("/cosmetics/view/{id}"), &[])
-            .await?
-            .store_product_id
-            .filter(|product| !product.trim().is_empty()),
-    )
+pub async fn store_product_id(_id: i32) -> Result<Option<String>, PlusError> {
+    // Vision cosmetics are free and owned; there is nothing to purchase.
+    Ok(None)
 }
 
 pub async fn create_checkout(
-    account: &MinecraftAccount,
-    products: &[String],
+    _account: &MinecraftAccount,
+    _products: &[String],
 ) -> Result<Checkout, PlusError> {
-    let body = serde_json::json!({
-        "player": account.id.hyphenated().to_string(),
-        "products": products,
-    });
-    json_authorized(account, Method::POST, "/v1/checkout/create", Some(&body)).await
+    Ok(crate::vision::checkout())
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -966,20 +933,14 @@ pub enum Granted {
 }
 
 pub async fn redeem_gift_code(
-    account: &MinecraftAccount,
-    code: &str,
+    _account: &MinecraftAccount,
+    _code: &str,
 ) -> Result<Vec<Granted>, PlusError> {
-    let body = serde_json::json!({ "code": code });
-    json_authorized(account, Method::POST, "/v1/gift-codes/redeem", Some(&body)).await
+    Ok(crate::vision::redeem())
 }
 
-pub async fn transactions(account: &MinecraftAccount) -> Result<Vec<Transaction>, PlusError> {
-    let mut list =
-        json_authorized::<Transactions>(account, Method::GET, "/transactions/player", None)
-            .await?
-            .transactions;
-    list.sort_by_key(|entry| std::cmp::Reverse(entry.id));
-    Ok(list)
+pub async fn transactions(_account: &MinecraftAccount) -> Result<Vec<Transaction>, PlusError> {
+    Ok(Vec::new())
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
