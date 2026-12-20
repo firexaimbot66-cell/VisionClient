@@ -8,7 +8,7 @@ pub type ClusterId = i64;
 #[repr(i64)]
 pub enum ClusterKind {
     #[default]
-    Vision Client = 0,
+    OneClient = 0,
     Vanilla = 1,
     Modded = 2,
 }
