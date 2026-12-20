@@ -1,0 +1,95 @@
+name: Vision Client Windows Installer
+
+# One-click Windows installer build for Vision Client.
+# GitHub repo -> Actions tab -> "Vision Client Windows Installer" -> Run workflow.
+# When it finishes, download the "VisionClient-windows-installer" artifact:
+# inside is the NSIS setup .exe. The installer is unsigned, so Windows
+# SmartScreen will warn on first run (More info -> Run anyway) until we have
+# a code-signing certificate.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "packages/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/vision-client-windows.yml"
+      - "vision-assets.zip.b64.part*"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Binary assets (icons, fonts, backgrounds, cape textures) are stored
+      # base64-encoded because they were uploaded through an API that only
+      # accepts text. Decode them back to their real paths before building.
+      - name: Restore binary assets
+        shell: bash
+        run: |
+          python -c "import base64,zipfile,io; import glob; data=base64.b64decode(''.join(open(f).read() for f in sorted(glob.glob('vision-assets.zip.b64.part*')))); zipfile.ZipFile(io.BytesIO(data)).extractall('.')"
+          ls packages/oneclient_app/icons/icon.ico
+
+      - name: Setup Rust
+        uses: ./.github/actions/setup-rust
+        with:
+          save-cache: true
+          restore-cache: true
+
+      - name: Build release binary
+        shell: bash
+        run: cargo build --release --bin oneclient_app
+
+      - name: Stage app-local VC++ runtime
+        shell: bash
+        run: python distribution/windows/bundle-crt.py --arch x64
+
+      - name: Install cargo-packager
+        uses: ./.github/actions/install-cargo-tool
+        with:
+          tool: cargo-packager
+          version: 0.11.8
+
+      - name: Package NSIS installer
+        shell: bash
+        env:
+          CI: "true"
+        run: cargo packager --release --formats nsis --verbose
+
+      - name: Locate installer
+        id: installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          path=$(ls target/release/*-setup.exe | head -n1)
+          echo "Installer: $path"
+          echo "path=$path" >> "$GITHUB_OUTPUT"
+
+      - name: Smoke-test installer layout
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dest = 'C:\vision-client-smoke'
+          Remove-Item -Recurse -Force $dest -ErrorAction SilentlyContinue
+          $exe = Resolve-Path '${{ steps.installer.outputs.path }}'
+          $p = Start-Process -FilePath $exe -ArgumentList '/S', "/D=$dest" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Write-Error "installer exited $($p.ExitCode)"; exit 1 }
+          Get-ChildItem -Recurse $dest | ForEach-Object { Write-Host $_.FullName }
+          if (-not (Test-Path "$dest\oneclient_app.exe")) {
+            Write-Error "oneclient_app.exe is not at the root of $dest"
+            exit 1
+          }
+          Write-Host "OK: Vision Client installed cleanly"
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: VisionClient-windows-installer
+          path: ${{ steps.installer.outputs.path }}
+          if-no-files-found: error
