@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::path::Path;
 use std::sync::LazyLock;
 use std::time::{Duration, Instant};
 
@@ -452,6 +453,16 @@ pub async fn update_skin(
 pub async fn delete_skin(account: &MinecraftAccount, id: i32) -> Result<(), PlusError> {
     crate::vision::delete_skin(account, id);
     Ok(())
+}
+
+/// Register a player-uploaded cape/wings PNG locally (no network).
+/// See `crate::vision::register_upload` for validation and storage.
+pub async fn register_upload(
+    account: &MinecraftAccount,
+    source: &Path,
+    kind: &str,
+) -> Result<crate::vision::UploadedCosmetic, PlusError> {
+    crate::vision::register_upload(account, source, kind, None)
 }
 
 pub async fn download(url: &str) -> Result<Bytes, PlusError> {

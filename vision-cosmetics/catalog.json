@@ -1,1388 +1,303 @@
 {
- "version": 3,
- "brand": "Vision Client",
- "note": "Original Vision Client cosmetics. All free. Animated capes are 8-frame sprite sheets (512x2048).",
- "items": [
-  {
-   "id": "cape-katana-ink",
-   "name": "Katana Ink Cape",
-   "type": "cape",
-   "description": "Ink-wash katana cloak, chosen by FIRE.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/katana-ink.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-moonlight-sky",
-   "name": "Moonlight Sky Cape",
-   "type": "cape",
-   "description": "Full moon over a midnight sky, chosen by FIRE.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/moonlight-sky.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-aurora-veil",
-   "name": "Aurora Veil Cape",
-   "type": "cape",
-   "description": "Animated aurora ribbons over snowy peaks.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/aurora-veil.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": true,
-   "frames": 8,
-   "fps": 8,
-   "frame_height": 256
-  },
-  {
-   "id": "cape-galaxy-spiral",
-   "name": "Galaxy Spiral Cape",
-   "type": "cape",
-   "description": "Animated swirling galaxy core.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/galaxy-spiral.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": true,
-   "frames": 8,
-   "fps": 8,
-   "frame_height": 256
-  },
-  {
-   "id": "cape-sakura-storm",
-   "name": "Sakura Storm Cape",
-   "type": "cape",
-   "description": "Animated falling cherry blossom under the moon.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/sakura-storm.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": true,
-   "frames": 8,
-   "fps": 8,
-   "frame_height": 256
-  },
-  {
-   "id": "cape-storm-lightning",
-   "name": "Storm Lightning Cape",
-   "type": "cape",
-   "description": "Animated lightning storm with rain.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/storm-lightning.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": true,
-   "frames": 8,
-   "fps": 8,
-   "frame_height": 256
-  },
-  {
-   "id": "cape-great-wave",
-   "name": "Great Wave Cape",
-   "type": "cape",
-   "description": "Animated ocean waves in classic woodblock style.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/great-wave.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": true,
-   "frames": 8,
-   "fps": 8,
-   "frame_height": 256
-  },
-  {
-   "id": "cape-ember-phoenix",
-   "name": "Ember Phoenix Cape",
-   "type": "cape",
-   "description": "Animated phoenix rising in embers.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/ember-phoenix.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": true,
-   "frames": 8,
-   "fps": 8,
-   "frame_height": 256
-  },
-  {
-   "id": "cape-soul-wisps",
-   "name": "Soul Wisps Cape",
-   "type": "cape",
-   "description": "Animated soul flames drifting upward.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/soul-wisps.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": true,
-   "frames": 8,
-   "fps": 8,
-   "frame_height": 256
-  },
-  {
-   "id": "cape-starfall",
-   "name": "Starfall Cape",
-   "type": "cape",
-   "description": "Animated shooting stars over the ridge.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/starfall.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": true,
-   "frames": 8,
-   "fps": 8,
-   "frame_height": 256
-  },
-  {
-   "id": "cape-dragon-moon",
-   "name": "Dragon Moon Cape",
-   "type": "cape",
-   "description": "Dragon silhouette crossing the full moon.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/dragon-moon.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-wolf-moon",
-   "name": "Wolf Moon Cape",
-   "type": "cape",
-   "description": "Wolf spirit under a winter moon.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/wolf-moon.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-royal-crown",
-   "name": "Royal Crown Cape",
-   "type": "cape",
-   "description": "Golden crown with gemstones.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/royal-crown.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-ocean-abyss",
-   "name": "Ocean Abyss Cape",
-   "type": "cape",
-   "description": "Glowing jellyfish in the deep.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/ocean-abyss.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-sunset-peaks",
-   "name": "Sunset Peaks Cape",
-   "type": "cape",
-   "description": "Layered mountains at golden hour.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/sunset-peaks.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-frost-crystal",
-   "name": "Frost Crystal Cape",
-   "type": "cape",
-   "description": "Ice crystal spires and snowflakes.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/frost-crystal.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-void-ender",
-   "name": "Void Ender Cape",
-   "type": "cape",
-   "description": "Ender crystal floating in the void.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/void-ender.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-golden-sun",
-   "name": "Golden Sun Cape",
-   "type": "cape",
-   "description": "Radiant sun over warm waves.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/golden-sun.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-forest-spirit",
-   "name": "Forest Spirit Cape",
-   "type": "cape",
-   "description": "Fireflies in a pine forest at night.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/forest-spirit.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "cape-crimson-torii",
-   "name": "Crimson Torii Cape",
-   "type": "cape",
-   "description": "Torii gate against a crimson sun.",
-   "price": 0,
-   "free": true,
-   "texture": "assets/capes/crimson-torii.png",
-   "texture_size": [
-    512,
-    256
-   ],
-   "smooth": true,
-   "animated": false
-  },
-  {
-   "id": "aura-fire-ring",
-   "name": "Fire Ring Aura",
-   "type": "aura",
-   "description": "Fire Ring particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#FF7A2A",
-    "#FFC93C"
-   ],
-   "particles": {
-    "shape": "ring",
-    "particle": "fire",
-    "colors": [
-     "#FF7A2A",
-     "#FFC93C"
-    ],
-    "count": 26,
-    "radius": 0.85,
-    "speed": 1.4,
-    "rise": 0.35
-   }
-  },
-  {
-   "id": "aura-soul-flames",
-   "name": "Soul Flames Aura",
-   "type": "aura",
-   "description": "Soul Flames particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#4DE8D8",
-    "#2AA8FF"
-   ],
-   "particles": {
-    "shape": "helix",
-    "particle": "soul",
-    "colors": [
-     "#4DE8D8",
-     "#2AA8FF"
-    ],
-    "count": 24,
-    "radius": 0.7,
-    "speed": 1.1,
-    "rise": 0.4
-   }
-  },
-  {
-   "id": "aura-ender-drift",
-   "name": "Ender Drift Aura",
-   "type": "aura",
-   "description": "Ender Drift particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#B45CFF",
-    "#7A2AFF"
-   ],
-   "particles": {
-    "shape": "vortex",
-    "particle": "ender",
-    "colors": [
-     "#B45CFF",
-     "#7A2AFF"
-    ],
-    "count": 30,
-    "radius": 0.95,
-    "speed": 0.9,
-    "rise": 0.15
-   }
-  },
-  {
-   "id": "aura-heart-orbit",
-   "name": "Heart Orbit Aura",
-   "type": "aura",
-   "description": "Heart Orbit particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#FF6B9D",
-    "#FFB7D5"
-   ],
-   "particles": {
-    "shape": "orbit",
-    "particle": "heart",
-    "colors": [
-     "#FF6B9D",
-     "#FFB7D5"
-    ],
-    "count": 12,
-    "radius": 0.8,
-    "speed": 0.8,
-    "rise": 0.1
-   }
-  },
-  {
-   "id": "aura-snow-globe",
-   "name": "Snow Globe Aura",
-   "type": "aura",
-   "description": "Snow Globe particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#FFFFFF"
-   ],
-   "particles": {
-    "shape": "dome_fall",
-    "particle": "snowflake",
-    "colors": [
-     "#FFFFFF"
-    ],
-    "count": 30,
-    "radius": 1.1,
-    "speed": 0.4,
-    "rise": -0.25
-   }
-  },
-  {
-   "id": "aura-sakura-drift",
-   "name": "Sakura Drift Aura",
-   "type": "aura",
-   "description": "Sakura Drift particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#FFB7D5",
-    "#FF8FBE"
-   ],
-   "particles": {
-    "shape": "vortex",
-    "particle": "petal",
-    "colors": [
-     "#FFB7D5",
-     "#FF8FBE"
-    ],
-    "count": 26,
-    "radius": 0.9,
-    "speed": 1.1,
-    "rise": 0.12
-   }
-  },
-  {
-   "id": "aura-music-notes",
-   "name": "Music Notes Aura",
-   "type": "aura",
-   "description": "Music Notes particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#FFE28A",
-    "#BFE6FF"
-   ],
-   "particles": {
-    "shape": "rise",
-    "particle": "note",
-    "colors": [
-     "#FFE28A",
-     "#BFE6FF"
-    ],
-    "count": 14,
-    "radius": 0.6,
-    "speed": 0.7,
-    "rise": 0.45
-   }
-  },
-  {
-   "id": "aura-lightning",
-   "name": "Lightning Aura",
-   "type": "aura",
-   "description": "Lightning particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#BFE6FF",
-    "#FFFFFF"
-   ],
-   "particles": {
-    "shape": "burst",
-    "particle": "spark",
-    "colors": [
-     "#BFE6FF",
-     "#FFFFFF"
-    ],
-    "count": 22,
-    "radius": 0.9,
-    "speed": 1.8,
-    "rise": 0.05
-   }
-  },
-  {
-   "id": "aura-bubble-halo",
-   "name": "Bubble Halo Aura",
-   "type": "aura",
-   "description": "Bubble Halo particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#BFE6FF",
-    "#FFFFFF"
-   ],
-   "particles": {
-    "shape": "orbit",
-    "particle": "bubble",
-    "colors": [
-     "#BFE6FF",
-     "#FFFFFF"
-    ],
-    "count": 16,
-    "radius": 0.9,
-    "speed": 0.6,
-    "rise": 0.18
-   }
-  },
-  {
-   "id": "aura-starfall",
-   "name": "Starfall Aura",
-   "type": "aura",
-   "description": "Starfall particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#FFE28A",
-    "#FFFFFF"
-   ],
-   "particles": {
-    "shape": "dome_fall",
-    "particle": "star",
-    "colors": [
-     "#FFE28A",
-     "#FFFFFF"
-    ],
-    "count": 18,
-    "radius": 0.85,
-    "speed": 0.5,
-    "rise": -0.4
-   }
-  },
-  {
-   "id": "aura-smoke-veil",
-   "name": "Smoke Veil Aura",
-   "type": "aura",
-   "description": "Smoke Veil particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#8A93A6",
-    "#C9D2E0"
-   ],
-   "particles": {
-    "shape": "rise",
-    "particle": "smoke",
-    "colors": [
-     "#8A93A6",
-     "#C9D2E0"
-    ],
-    "count": 18,
-    "radius": 0.65,
-    "speed": 0.5,
-    "rise": 0.35
-   }
-  },
-  {
-   "id": "aura-magic-runes",
-   "name": "Magic Runes Aura",
-   "type": "aura",
-   "description": "Magic Runes particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#C9A0FF",
-    "#8FE8FF"
-   ],
-   "particles": {
-    "shape": "helix",
-    "particle": "rune",
-    "colors": [
-     "#C9A0FF",
-     "#8FE8FF"
-    ],
-    "count": 26,
-    "radius": 0.75,
-    "speed": 1.0,
-    "rise": 0.3
-   }
-  },
-  {
-   "id": "aura-rain-cloud",
-   "name": "Rain Cloud Aura",
-   "type": "aura",
-   "description": "Rain Cloud particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#7ACBFF",
-    "#DFF2FF"
-   ],
-   "particles": {
-    "shape": "dome_fall",
-    "particle": "rain",
-    "colors": [
-     "#7ACBFF",
-     "#DFF2FF"
-    ],
-    "count": 34,
-    "radius": 0.95,
-    "speed": 0.6,
-    "rise": -0.6
-   }
-  },
-  {
-   "id": "aura-leaf-swirl",
-   "name": "Leaf Swirl Aura",
-   "type": "aura",
-   "description": "Leaf Swirl particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#7ED957",
-    "#C6F28A"
-   ],
-   "particles": {
-    "shape": "vortex",
-    "particle": "leaf",
-    "colors": [
-     "#7ED957",
-     "#C6F28A"
-    ],
-    "count": 22,
-    "radius": 0.9,
-    "speed": 1.0,
-    "rise": 0.1
-   }
-  },
-  {
-   "id": "aura-glow-dust",
-   "name": "Glow Dust Aura",
-   "type": "aura",
-   "description": "Glow Dust particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#FFF3B0",
-    "#FFE28A"
-   ],
-   "particles": {
-    "shape": "orbit",
-    "particle": "glow",
-    "colors": [
-     "#FFF3B0",
-     "#FFE28A"
-    ],
-    "count": 20,
-    "radius": 0.8,
-    "speed": 0.7,
-    "rise": 0.12
-   }
-  },
-  {
-   "id": "aura-dragon-breath",
-   "name": "Dragon Breath Aura",
-   "type": "aura",
-   "description": "Dragon Breath particle aura.",
-   "price": 0,
-   "free": true,
-   "animated": true,
-   "colors": [
-    "#E08CFF",
-    "#9D4DFF"
-   ],
-   "particles": {
-    "shape": "ring",
-    "particle": "dragon_breath",
-    "colors": [
-     "#E08CFF",
-     "#9D4DFF"
-    ],
-    "count": 26,
-    "radius": 0.9,
-    "speed": 1.2,
-    "rise": 0.2
-   }
-  },
-  {
-   "id": "wings-phoenix",
-   "name": "Phoenix Wings",
-   "type": "wings",
-   "description": "Blazing feathered wings.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF7A2A",
-    "#FFC93C"
-   ],
-   "animated": true
-  },
-  {
-   "id": "wings-frost-dragon",
-   "name": "Frost Dragon Wings",
-   "type": "wings",
-   "description": "Icy dragon wings.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#7ACBFF",
-    "#EAF5FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "wings-void-ender",
-   "name": "Void Wings",
-   "type": "wings",
-   "description": "Dark ender wings with purple glow.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#7A2AFF",
-    "#2A0A4A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "wings-angel",
-   "name": "Angel Wings",
-   "type": "wings",
-   "description": "Pure white feathered wings.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFFFFF",
-    "#FFE9B8"
-   ],
-   "animated": true
-  },
-  {
-   "id": "wings-butterfly",
-   "name": "Monarch Butterfly Wings",
-   "type": "wings",
-   "description": "Orange monarch butterfly wings.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF9A3C",
-    "#3A2410"
-   ],
-   "animated": true
-  },
-  {
-   "id": "wings-crystal",
-   "name": "Crystal Wings",
-   "type": "wings",
-   "description": "Faceted crystal shard wings.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#38B6FF",
-    "#BFE6FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "wings-mecha-jet",
-   "name": "Mecha Jet Wings",
-   "type": "wings",
-   "description": "White-and-blue jet wings.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFFFFF",
-    "#1E9BFF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "wings-sakura",
-   "name": "Sakura Wings",
-   "type": "wings",
-   "description": "Petal-soft pink wings.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFB7D5",
-    "#FFF0F6"
-   ],
-   "animated": true
-  },
-  {
-   "id": "hat-cat-ears",
-   "name": "Cat Ears",
-   "type": "hat",
-   "description": "Vision cat ears.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#2A2A3A",
-    "#FFB7D5"
-   ],
-   "animated": true
-  },
-  {
-   "id": "hat-halo",
-   "name": "Golden Halo",
-   "type": "hat",
-   "description": "A glowing golden halo.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFD75E",
-    "#FFF3B0"
-   ],
-   "animated": true
-  },
-  {
-   "id": "hat-crown",
-   "name": "Royal Crown",
-   "type": "hat",
-   "description": "Golden crown with gems.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#F5BE46",
-    "#DC3C50"
-   ],
-   "animated": true
-  },
-  {
-   "id": "hat-wizard",
-   "name": "Wizard Hat",
-   "type": "hat",
-   "description": "Starry wizard hat.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#4A3A8A",
-    "#FFE28A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "hat-flower-crown",
-   "name": "Flower Crown",
-   "type": "hat",
-   "description": "Woven spring flowers.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF8FBE",
-    "#7ED957"
-   ],
-   "animated": true
-  },
-  {
-   "id": "hat-headphones",
-   "name": "DJ Headphones",
-   "type": "hat",
-   "description": "Glowing blue headphones.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#1E9BFF",
-    "#10203A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "hat-bunny-ears",
-   "name": "Bunny Ears",
-   "type": "hat",
-   "description": "Tall soft bunny ears.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFFFFF",
-    "#FFB7D5"
-   ],
-   "animated": true
-  },
-  {
-   "id": "hat-samurai",
-   "name": "Samurai Kabuto",
-   "type": "hat",
-   "description": "Crimson samurai helmet.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#B8283C",
-    "#F5BE46"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-wave",
-   "name": "Friendly Wave",
-   "type": "emote",
-   "description": "Wave hello.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFD75E"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-dance",
-   "name": "Victory Dance",
-   "type": "emote",
-   "description": "A happy dance loop.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF6B9D"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-sit",
-   "name": "Sit & Chill",
-   "type": "emote",
-   "description": "Sit down anywhere.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#7ACBFF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-spin",
-   "name": "Victory Spin",
-   "type": "emote",
-   "description": "One full spin, arms up.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFE28A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-bow",
-   "name": "Respectful Bow",
-   "type": "emote",
-   "description": "A polite bow.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#BFE6FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-heart",
-   "name": "Heart Hands",
-   "type": "emote",
-   "description": "Make a heart with your hands.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF6B9D"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-clap",
-   "name": "Applause",
-   "type": "emote",
-   "description": "Clap for your friends.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFC93C"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-facepalm",
-   "name": "Facepalm",
-   "type": "emote",
-   "description": "For those moments.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#C9D2E0"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-flex",
-   "name": "Flex",
-   "type": "emote",
-   "description": "Show the gains.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF7A2A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "emote-sleep",
-   "name": "Sleepy",
-   "type": "emote",
-   "description": "Curl up and nap.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#8FE8FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "pet-mini-cat",
-   "name": "Mini Cat",
-   "type": "pet",
-   "description": "A tiny cat follows you.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#3A3A4A",
-    "#FFB7D5"
-   ],
-   "animated": true
-  },
-  {
-   "id": "pet-fox",
-   "name": "Ember Fox",
-   "type": "pet",
-   "description": "A small orange fox.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF8A3C",
-    "#FFF0E0"
-   ],
-   "animated": true
-  },
-  {
-   "id": "pet-owl",
-   "name": "Snow Owl",
-   "type": "pet",
-   "description": "A wise snow owl.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFFFFF",
-    "#BFE6FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "pet-dragon",
-   "name": "Baby Dragon",
-   "type": "pet",
-   "description": "A tiny purple dragon.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#9D4DFF",
-    "#E08CFF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "pet-axolotl",
-   "name": "Axolotl Buddy",
-   "type": "pet",
-   "description": "A pink axolotl pal.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFB7D5",
-    "#FF8FBE"
-   ],
-   "animated": true
-  },
-  {
-   "id": "pet-robot",
-   "name": "Mini Robot",
-   "type": "pet",
-   "description": "A beeping mini robot.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#C9D2E0",
-    "#38B6FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "glasses-cyber",
-   "name": "Cyber Visor",
-   "type": "glasses",
-   "description": "Futuristic glowing visor.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#38B6FF",
-    "#10203A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "glasses-star",
-   "name": "Star Shades",
-   "type": "glasses",
-   "description": "Golden star sunglasses.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFD75E"
-   ],
-   "animated": true
-  },
-  {
-   "id": "glasses-heart",
-   "name": "Heart Shades",
-   "type": "glasses",
-   "description": "Pink heart sunglasses.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF6B9D"
-   ],
-   "animated": true
-  },
-  {
-   "id": "glasses-round",
-   "name": "Round Specs",
-   "type": "glasses",
-   "description": "Classic round glasses.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#2A2A3A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "shoulder-parrot",
-   "name": "Parrot Pal",
-   "type": "shoulder",
-   "description": "A parrot rides your shoulder.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#3CD97A",
-    "#FFC93C"
-   ],
-   "animated": true
-  },
-  {
-   "id": "shoulder-frog",
-   "name": "Frog Friend",
-   "type": "shoulder",
-   "description": "A chill frog on your shoulder.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#7ED957"
-   ],
-   "animated": true
-  },
-  {
-   "id": "shoulder-orb",
-   "name": "Soul Orb",
-   "type": "shoulder",
-   "description": "A floating soul orb.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#4DE8D8"
-   ],
-   "animated": true
-  },
-  {
-   "id": "backpack-cat",
-   "name": "Cat Backpack",
-   "type": "backpack",
-   "description": "Cat-face backpack.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#3A3A4A",
-    "#FFB7D5"
-   ],
-   "animated": true
-  },
-  {
-   "id": "backpack-rocket",
-   "name": "Rocket Pack",
-   "type": "backpack",
-   "description": "A mini rocket backpack.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#E8EEF6",
-    "#FF5A5A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "backpack-turtle",
-   "name": "Turtle Shell Pack",
-   "type": "backpack",
-   "description": "A turtle shell backpack.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#3FA65A",
-    "#C6F28A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "boots-flame",
-   "name": "Flame Boots",
-   "type": "boots",
-   "description": "Boots wreathed in fire.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF7A2A",
-    "#FFC93C"
-   ],
-   "animated": true
-  },
-  {
-   "id": "boots-frost",
-   "name": "Frost Boots",
-   "type": "boots",
-   "description": "Icy crystal boots.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#7ACBFF",
-    "#FFFFFF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "boots-cloud",
-   "name": "Cloud Boots",
-   "type": "boots",
-   "description": "Walk on soft clouds.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFFFFF",
-    "#BFE6FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "glove-paw",
-   "name": "Paw Gloves",
-   "type": "glove",
-   "description": "Cat paw gloves.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#3A3A4A",
-    "#FFB7D5"
-   ],
-   "animated": true
-  },
-  {
-   "id": "glove-flame",
-   "name": "Flame Gauntlet",
-   "type": "glove",
-   "description": "A burning gauntlet.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FF7A2A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "glove-crystal",
-   "name": "Crystal Gauntlet",
-   "type": "glove",
-   "description": "A crystal gauntlet.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#38B6FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "nameplate-aurora",
-   "name": "Aurora Nameplate",
-   "type": "nameplate",
-   "description": "Aurora gradient nameplate.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#3DFFC8",
-    "#38B6FF"
-   ],
-   "animated": true
-  },
-  {
-   "id": "nameplate-royal",
-   "name": "Royal Gold Nameplate",
-   "type": "nameplate",
-   "description": "Gold royal nameplate.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#F5BE46",
-    "#FFF3B0"
-   ],
-   "animated": true
-  },
-  {
-   "id": "nameplate-void",
-   "name": "Void Nameplate",
-   "type": "nameplate",
-   "description": "Dark void nameplate.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#7A2AFF",
-    "#2A0A4A"
-   ],
-   "animated": true
-  },
-  {
-   "id": "nameplate-sakura",
-   "name": "Sakura Nameplate",
-   "type": "nameplate",
-   "description": "Pink sakura nameplate.",
-   "price": 0,
-   "free": true,
-   "colors": [
-    "#FFB7D5",
-    "#FFF0F6"
-   ],
-   "animated": true
-  }
- ]
+  "version": 4,
+  "brand": "Vision Client",
+  "note": "Reset 2026-12-21: generated v3 cosmetics removed (see removed-v3/). Only FIRE's Katana Ink + Moonlight Sky capes remain, plus aura definitions using Minecraft's own particle types (no textures). Store cosmetics (free+paid) come from Vision Plus in-game, purchased from Polyfrost - not copied or unlocked here. Players can upload their own cape/wings PNGs locally.",
+  "items": [
+    {
+      "id": "cape-katana-ink",
+      "name": "Katana Ink Cape",
+      "type": "cape",
+      "description": "Ink-wash katana cloak, chosen by FIRE.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/katana-ink.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-moonlight-sky",
+      "name": "Moonlight Sky Cape",
+      "type": "cape",
+      "description": "Full moon over a midnight sky, chosen by FIRE.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/moonlight-sky.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "aura-fire",
+      "name": "Fire Aura",
+      "type": "aura",
+      "description": "Fire Aura using Minecraft's own minecraft:flame particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:flame",
+        "pattern": "ring",
+        "shape": "ring",
+        "radius": 0.85,
+        "rate": 26,
+        "count": 26,
+        "rise": 0.35,
+        "speed": 1.4
+      }
+    },
+    {
+      "id": "aura-soul-fire",
+      "name": "Soul Fire Aura",
+      "type": "aura",
+      "description": "Soul Fire Aura using Minecraft's own minecraft:soul_fire_flame particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:soul_fire_flame",
+        "pattern": "ring",
+        "shape": "ring",
+        "radius": 0.8,
+        "rate": 24,
+        "count": 24,
+        "rise": 0.4,
+        "speed": 1.1
+      }
+    },
+    {
+      "id": "aura-ender-portal",
+      "name": "Ender Portal Aura",
+      "type": "aura",
+      "description": "Ender Portal Aura using Minecraft's own minecraft:portal particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:portal",
+        "pattern": "orbit",
+        "shape": "orbit",
+        "radius": 0.95,
+        "rate": 30,
+        "count": 30,
+        "rise": 0.15,
+        "speed": 0.9
+      }
+    },
+    {
+      "id": "aura-dragon-breath",
+      "name": "Dragon Breath Aura",
+      "type": "aura",
+      "description": "Dragon Breath Aura using Minecraft's own minecraft:dragon_breath particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:dragon_breath",
+        "pattern": "ring",
+        "shape": "ring",
+        "radius": 0.9,
+        "rate": 26,
+        "count": 26,
+        "rise": 0.2,
+        "speed": 1.2
+      }
+    },
+    {
+      "id": "aura-smoke",
+      "name": "Smoke Aura",
+      "type": "aura",
+      "description": "Smoke Aura using Minecraft's own minecraft:smoke particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:smoke",
+        "pattern": "rise",
+        "shape": "rise",
+        "radius": 0.65,
+        "rate": 18,
+        "count": 18,
+        "rise": 0.35,
+        "speed": 0.5
+      }
+    },
+    {
+      "id": "aura-enchant-runes",
+      "name": "Enchant Runes Aura",
+      "type": "aura",
+      "description": "Enchant Runes Aura using Minecraft's own minecraft:enchant particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:enchant",
+        "pattern": "orbit",
+        "shape": "orbit",
+        "radius": 0.75,
+        "rate": 26,
+        "count": 26,
+        "rise": 0.3,
+        "speed": 1.0
+      }
+    },
+    {
+      "id": "aura-rain",
+      "name": "Rain Aura",
+      "type": "aura",
+      "description": "Rain Aura using Minecraft's own minecraft:rain particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:rain",
+        "pattern": "orbit",
+        "shape": "orbit",
+        "radius": 0.95,
+        "rate": 34,
+        "count": 34,
+        "rise": -0.6,
+        "speed": 0.6
+      }
+    },
+    {
+      "id": "aura-snow",
+      "name": "Snow Aura",
+      "type": "aura",
+      "description": "Snow Aura using Minecraft's own minecraft:snowflake particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:snowflake",
+        "pattern": "orbit",
+        "shape": "orbit",
+        "radius": 1.1,
+        "rate": 30,
+        "count": 30,
+        "rise": -0.25,
+        "speed": 0.4
+      }
+    },
+    {
+      "id": "aura-hearts",
+      "name": "Hearts Aura",
+      "type": "aura",
+      "description": "Hearts Aura using Minecraft's own minecraft:heart particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:heart",
+        "pattern": "orbit",
+        "shape": "orbit",
+        "radius": 0.8,
+        "rate": 12,
+        "count": 12,
+        "rise": 0.1,
+        "speed": 0.8
+      }
+    },
+    {
+      "id": "aura-notes",
+      "name": "Music Notes Aura",
+      "type": "aura",
+      "description": "Music Notes Aura using Minecraft's own minecraft:note particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:note",
+        "pattern": "rise",
+        "shape": "rise",
+        "radius": 0.6,
+        "rate": 14,
+        "count": 14,
+        "rise": 0.45,
+        "speed": 0.7
+      }
+    },
+    {
+      "id": "aura-leaves",
+      "name": "Leaves Aura",
+      "type": "aura",
+      "description": "Leaves Aura using Minecraft's own minecraft:cherry_leaves particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:cherry_leaves",
+        "pattern": "orbit",
+        "shape": "orbit",
+        "radius": 0.9,
+        "rate": 22,
+        "count": 22,
+        "rise": 0.1,
+        "speed": 1.0
+      }
+    },
+    {
+      "id": "aura-bubbles",
+      "name": "Bubbles Aura",
+      "type": "aura",
+      "description": "Bubbles Aura using Minecraft's own minecraft:bubble particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:bubble",
+        "pattern": "rise",
+        "shape": "rise",
+        "radius": 0.9,
+        "rate": 16,
+        "count": 16,
+        "rise": 0.18,
+        "speed": 0.6
+      }
+    },
+    {
+      "id": "aura-glow-dust",
+      "name": "Glow Dust Aura",
+      "type": "aura",
+      "description": "Glow Dust Aura using Minecraft's own minecraft:glow particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:glow",
+        "pattern": "orbit",
+        "shape": "orbit",
+        "radius": 0.8,
+        "rate": 20,
+        "count": 20,
+        "rise": 0.12,
+        "speed": 0.7
+      }
+    },
+    {
+      "id": "aura-lightning",
+      "name": "Lightning Aura",
+      "type": "aura",
+      "description": "Lightning Aura using Minecraft's own minecraft:electric_spark particles. Renders in-game once the Vision cosmetics mod phase ships.",
+      "price": 0,
+      "free": true,
+      "animated": true,
+      "particles": {
+        "particle": "minecraft:electric_spark",
+        "pattern": "ring",
+        "shape": "ring",
+        "radius": 0.9,
+        "rate": 22,
+        "count": 22,
+        "rise": 0.05,
+        "speed": 1.8
+      }
+    }
+  ]
 }

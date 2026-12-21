@@ -811,6 +811,7 @@ async fn invalidate_after(action: &WardrobeAction) {
         | WardrobeAction::RenameOutfit { .. }
         | WardrobeAction::FavoriteOutfit { .. }
         | WardrobeAction::DeleteOutfit { .. } => (false, false, true, true, false),
+        WardrobeAction::UploadCosmetic { .. } => (false, true, true, false, false),
         WardrobeAction::Checkout { .. }
         | WardrobeAction::BuyNow { .. }
         | WardrobeAction::RedeemGiftCode { .. } => (false, true, false, false, true),
@@ -953,6 +954,13 @@ pub enum WardrobeAction {
         slim: bool,
         name: Option<String>,
     },
+    /// Player-uploaded cape/wings PNG, stored locally by Vision cosmetics.
+    UploadCosmetic {
+        account: Uuid,
+        path: PathBuf,
+        /// "cape" or "wings"
+        kind: String,
+    },
     AddSkinUrl {
         account: Uuid,
         url: String,
@@ -1061,6 +1069,9 @@ impl WardrobeAction {
             Self::AddSkinFile { .. } | Self::AddSkinUrl { .. } | Self::AddSkinUsername { .. } => {
                 Some(t("oneclient.wardrobe.pending.adding_skin").into())
             }
+            Self::UploadCosmetic { .. } => {
+                Some(t("oneclient.wardrobe.pending.uploading_cosmetic").into())
+            }
             Self::Checkout { .. } | Self::BuyNow { .. } => {
                 Some(t("oneclient.wardrobe.pending.checkout").into())
             }
@@ -1092,6 +1103,7 @@ impl WardrobeAction {
             | Self::MojangCape { account, .. }
             | Self::WearSkin { account, .. }
             | Self::AddSkinFile { account, .. }
+            | Self::UploadCosmetic { account, .. }
             | Self::AddSkinUrl { account, .. }
             | Self::AddSkinUsername { account, .. }
             | Self::Checkout { account, .. }
@@ -1331,6 +1343,15 @@ async fn run_action(account: &MinecraftAccount, action: &WardrobeAction) -> Resu
                 Ok(None) => tf("oneclient.wardrobe.wear.wearing_done", &[&name]),
                 Err(reason) => tf("oneclient.wardrobe.wear.not_saved", &[&name, &reason]),
             })
+        }
+        WardrobeAction::UploadCosmetic { path, kind, .. } => {
+            let upload = api::register_upload(account, path, kind)
+                .await
+                .map_err(plus_message)?;
+            Ok(tf(
+                "oneclient.wardrobe.upload.done",
+                &[&upload.name],
+            ))
         }
         WardrobeAction::AddSkinFile {
             path, slim, name, ..

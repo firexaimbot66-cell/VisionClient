@@ -52,27 +52,24 @@ public class VisionCosmeticsClient implements ClientModInitializer {
         });
     }
 
+    /** Minecraft particle type name (catalog.json v4) -> vanilla particle. */
     static ParticleEffect particleFor(String kind) {
         return switch (kind) {
-            case "bubble" -> ParticleTypes.BUBBLE;
-            case "cloud" -> ParticleTypes.CLOUD;
-            case "snowflake" -> ParticleTypes.SNOWFLAKE;
-            case "star" -> ParticleTypes.FIREWORK;
-            case "paw", "heart" -> ParticleTypes.HEART;
-            case "petal" -> ParticleTypes.CHERRY_LEAVES;
-            case "note" -> ParticleTypes.NOTE;
-            case "spark" -> ParticleTypes.ELECTRIC_SPARK;
-            case "moon" -> ParticleTypes.GLOW;
-            case "crystal" -> ParticleTypes.END_ROD;
-            case "leaf" -> ParticleTypes.FALLING_LEAVES; // custom sprites: register own particle types
-            case "fire" -> ParticleTypes.FLAME;
-            case "soul" -> ParticleTypes.SOUL_FIRE_FLAME;
-            case "ender" -> ParticleTypes.PORTAL;
-            case "smoke" -> ParticleTypes.CAMPFIRE_COSY_SMOKE;
-            case "rune" -> ParticleTypes.ENCHANT;
-            case "rain" -> ParticleTypes.FALLING_WATER;
-            case "dragon_breath" -> ParticleTypes.DRAGON_BREATH;
-            default -> ParticleTypes.END_ROD;  // "glow"
+            case "minecraft:flame" -> ParticleTypes.FLAME;
+            case "minecraft:soul_fire_flame" -> ParticleTypes.SOUL_FIRE_FLAME;
+            case "minecraft:portal" -> ParticleTypes.PORTAL;
+            case "minecraft:dragon_breath" -> ParticleTypes.DRAGON_BREATH;
+            case "minecraft:smoke" -> ParticleTypes.SMOKE;
+            case "minecraft:enchant" -> ParticleTypes.ENCHANT;
+            case "minecraft:rain" -> ParticleTypes.RAIN;
+            case "minecraft:snowflake" -> ParticleTypes.SNOWFLAKE;
+            case "minecraft:heart" -> ParticleTypes.HEART;
+            case "minecraft:note" -> ParticleTypes.NOTE;
+            case "minecraft:cherry_leaves" -> ParticleTypes.CHERRY_LEAVES;
+            case "minecraft:bubble" -> ParticleTypes.BUBBLE;
+            case "minecraft:glow" -> ParticleTypes.GLOW;
+            case "minecraft:electric_spark" -> ParticleTypes.ELECTRIC_SPARK;
+            default -> ParticleTypes.END_ROD;
         };
     }
 

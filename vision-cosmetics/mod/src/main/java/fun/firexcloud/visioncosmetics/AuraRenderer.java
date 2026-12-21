@@ -9,7 +9,7 @@ import java.util.Map;
 
 /**
  * Renders Vision Client's original aura recipes (catalog.json "particles").
- * Shapes: orbit, helix, ring, dome_fall, trail, figure_eight.
+ * Patterns: ring, orbit, rise (catalog.json v4).
  * Recipes are mirrored here so the mod works offline; keep in sync with
  * vision-cosmetics/catalog.json (backend /catalog is the source of truth).
  */
@@ -18,26 +18,23 @@ public final class AuraRenderer {
     private record Recipe(String shape, String particle, int count,
                           double radius, double speed, double rise) {}
 
-    private static final Map<String, Recipe> RECIPES = Map.of(
-        "aura-bubble-halo",    new Recipe("orbit",        "bubble",    14, 0.90, 0.60,  0.15),
-        "aura-pawprint-trail", new Recipe("trail",        "paw",        2, 0.25, 0.20,  0.02),
-        "aura-cloud-puffs",    new Recipe("ring",         "cloud",     10, 0.70, 0.35,  0.05),
-        "aura-aurora-ribbons", new Recipe("helix",        "glow",      22, 0.65, 1.10,  0.35),
-        "aura-snow-globe",     new Recipe("dome_fall",    "snowflake", 26, 1.10, 0.40, -0.25),
-        "aura-firefly-orbit",  new Recipe("figure_eight", "glow",      12, 0.85, 0.80,  0.10),
-        "aura-starfall",       new Recipe("dome_fall",    "star",      16, 0.80, 0.50, -0.40),
-        "aura-petal-storm",    new Recipe("vortex",       "petal",     24, 0.90, 1.20,  0.20),
-        "aura-comet-tail",     new Recipe("orbit",        "glow",      18, 1.10, 1.60,  0.05),
-        "aura-rainbow-ring",   new Recipe("ring",         "glow",      24, 0.85, 1.00,  0.03),
-        "aura-music-notes",    new Recipe("rise",         "note",      10, 0.60, 0.70,  0.45),
-        "aura-lightning-sparks", new Recipe("burst",      "spark",     16, 0.70, 1.80,  0.10),
-        "aura-heart-orbit",    new Recipe("orbit",        "heart",     10, 0.80, 0.90,  0.12),
-        "aura-moon-phase",     new Recipe("orbit",        "moon",       8, 0.75, 0.50,  0.05),
-        "aura-crystal-shards", new Recipe("orbit",        "crystal",    9, 0.95, 0.70,  0.08),
-        "aura-bubble-rise",    new Recipe("rise",         "bubble",    20, 0.70, 0.80,  0.60),
-        "aura-leaf-swirl",     new Recipe("helix",        "leaf",      18, 0.80, 1.00,  0.30),
-        "aura-frost-breath",   new Recipe("ring",         "cloud",     14, 0.75, 0.45,  0.02),
-        "aura-sunbeam",        new Recipe("dome_fall",    "glow",      18, 1.00, 0.60, -0.35)
+    // Mirrors catalog.json v4 aura definitions (Minecraft particle type
+    // names + spawn pattern only; no textures). Keep in sync with catalog.
+    private static final Map<String, Recipe> RECIPES = Map.ofEntries(
+        Map.entry("aura-fire", new Recipe("ring", "minecraft:flame", 26, 0.85, 1.40, 0.35)),
+        Map.entry("aura-soul-fire", new Recipe("ring", "minecraft:soul_fire_flame", 24, 0.80, 1.10, 0.40)),
+        Map.entry("aura-ender-portal", new Recipe("orbit", "minecraft:portal", 30, 0.95, 0.90, 0.15)),
+        Map.entry("aura-dragon-breath", new Recipe("ring", "minecraft:dragon_breath", 26, 0.90, 1.20, 0.20)),
+        Map.entry("aura-smoke", new Recipe("rise", "minecraft:smoke", 18, 0.65, 0.50, 0.35)),
+        Map.entry("aura-enchant-runes", new Recipe("orbit", "minecraft:enchant", 26, 0.75, 1.00, 0.30)),
+        Map.entry("aura-rain", new Recipe("orbit", "minecraft:rain", 34, 0.95, 0.60, -0.60)),
+        Map.entry("aura-snow", new Recipe("orbit", "minecraft:snowflake", 30, 1.10, 0.40, -0.25)),
+        Map.entry("aura-hearts", new Recipe("orbit", "minecraft:heart", 12, 0.80, 0.80, 0.10)),
+        Map.entry("aura-notes", new Recipe("rise", "minecraft:note", 14, 0.60, 0.70, 0.45)),
+        Map.entry("aura-leaves", new Recipe("orbit", "minecraft:cherry_leaves", 22, 0.90, 1.00, 0.10)),
+        Map.entry("aura-bubbles", new Recipe("rise", "minecraft:bubble", 16, 0.90, 0.60, 0.18)),
+        Map.entry("aura-glow-dust", new Recipe("orbit", "minecraft:glow", 20, 0.80, 0.70, 0.12)),
+        Map.entry("aura-lightning", new Recipe("ring", "minecraft:electric_spark", 22, 0.90, 1.80, 0.05))
     );
 
     private AuraRenderer() {}

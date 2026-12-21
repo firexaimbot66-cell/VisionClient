@@ -2317,11 +2317,63 @@ fn store_missing(data: &WardrobeData, kind: CosmeticType) -> bool {
         .is_some_and(|store| store.missing.contains(&kind))
 }
 
+fn upload_button(ctx: &GridCtx, kind: &'static str, label_key: &'static str) -> Element {
+    let account = ctx.data.account;
+    let action = ctx.shared.action;
+    let status = ctx.shared.status;
+    Button::new()
+        .secondary()
+        .on_press(move |_| {
+            spawn(async move {
+                if let Some(handle) = rfd::AsyncFileDialog::new()
+                    .set_title(t("oneclient.wardrobe.upload.dialog"))
+                    .add_filter(t("oneclient.wardrobe.add_skin.png_filter"), &["png"])
+                    .pick_file()
+                    .await
+                {
+                    perform(
+                        action,
+                        status,
+                        WardrobeAction::UploadCosmetic {
+                            account,
+                            path: handle.path().to_path_buf(),
+                            kind: kind.to_string(),
+                        },
+                    );
+                }
+            });
+        })
+        .child(Icon::new(IconType::Plus).size(14.))
+        .text(t(label_key))
+        .into_element()
+}
+
 fn cosmetics_content(ctx: &GridCtx) -> Vec<Block> {
     let data = ctx.data;
     let mut out = Vec::new();
     let searching = !data.query.trim().is_empty();
     let store_down = data.store.as_ref().is_some_and(|store| store.failed);
+    if !searching {
+        // Store cosmetics (free+paid) live in Vision Plus in-game, bought
+        // from Polyfrost; this Wardrobe only serves Vision's own free
+        // capes/auras and the player's local uploads.
+        out.push(Block::notice(t("oneclient.wardrobe.vision_plus.note")));
+        out.push(Block::intro(
+            t("oneclient.wardrobe.upload.intro").into(),
+            Some(
+                rect()
+                    .horizontal()
+                    .spacing(8.)
+                    .child(upload_button(ctx, "cape", "oneclient.wardrobe.upload.cape"))
+                    .child(upload_button(
+                        ctx,
+                        "wings",
+                        "oneclient.wardrobe.upload.wings",
+                    ))
+                    .into_element(),
+            ),
+        ));
+    }
     out.extend(featured_rows(ctx));
 
     for (kind, text) in &categories() {
