@@ -561,7 +561,9 @@ const STORE_TYPES: [CosmeticType; 13] = [
     CosmeticType::Effect,
     CosmeticType::Emote,
 ];
-const FEATURED_ROW_SIZE: u32 = 6;
+// Vision's whole catalog is 16 items; the Popular/New rows show all of
+// them (scrollable grid) instead of a 6-item featured subset.
+const FEATURED_ROW_SIZE: u32 = 16;
 
 #[derive(Clone, Debug, PartialEq, Default)]
 pub struct StoreData {

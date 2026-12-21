@@ -104,12 +104,11 @@ fn slots_of(item: &CatalogItem) -> Vec<BodySlot> {
 }
 
 /// URL the bundle/swatch/cape loaders resolve through `api::download`.
-fn bundle_url(index: usize, item: &CatalogItem) -> String {
-    if item.kind == "cape" {
-        format!("vision://cape/{}", ID_BASE + index as i32)
-    } else {
-        format!("vision://asset/{}", ID_BASE + index as i32)
-    }
+/// Only capes have a model bundle (their texture); auras are particle
+/// definitions with card art only, so they get no bundle URL — otherwise
+/// the preview would try to render the card icon as a 3D cosmetic.
+fn bundle_url(index: usize, item: &CatalogItem) -> Option<String> {
+    (item.kind == "cape").then(|| format!("vision://cape/{}", ID_BASE + index as i32))
 }
 
 pub fn download_local(url: &str) -> Option<Result<Bytes, PlusError>> {
@@ -156,7 +155,9 @@ fn read_upload(rest: &str) -> Option<Bytes> {
 /// from its local icons dir; materialize the embedded PNG there once.
 pub fn cover_url(id: i32) -> Option<String> {
     let bytes = vision_assets::card_art(id)?;
-    let name = format!("vision-cosmetic-v4-{id}.png");
+    // v5: flat cape/aura card art replaced the trapezoid/placeholder covers;
+    // a new cache name stops stale v4 covers lingering in the image cache.
+    let name = format!("vision-cosmetic-v5-{id}.png");
     if let Ok(dir) = oneclient_common::paths::local_icons_dir() {
         let path = dir.join(&name);
         if !path.is_file() {
@@ -172,8 +173,8 @@ pub fn cover_url(id: i32) -> Option<String> {
 
 fn store_item(index: usize, item: &CatalogItem) -> StoreItem {
     let id = ID_BASE + index as i32;
-    // Auras are particle definitions with no card art; cards fall back to
-    // the placeholder icon instead of a generated image.
+    // Every item has flat card art (cape front / aura motif icon), so
+    // cards and the preview pane never show the placeholder icon.
     let cover = vision_assets::card_art(id).map(|_| id);
     StoreItem {
         id,
@@ -607,7 +608,7 @@ pub fn fetch_player(account: &MinecraftAccount) -> PlayerCosmetics {
                 name: item.name.clone(),
                 model: None,
                 allowed_slots: slots_of(item),
-                url: Some(bundle_url(index, item)),
+                url: bundle_url(index, item),
                 cover_url: cover_url(id),
                 variant_key: None,
                 hash: item.id.clone(),
@@ -878,10 +879,10 @@ mod tests {
         let all = search_store(StoreSort::Popularity, None, 200);
         assert_eq!(all.len(), 16);
         assert!(all.iter().all(|item| item.final_price() == Some(0.0)));
-        // Only the two capes have card art; auras are particle definitions.
+        // Every item has flat card art, so no placeholder-icon cards.
         assert_eq!(
             all.iter().filter(|item| item.cover_asset_id.is_some()).count(),
-            2
+            16
         );
         let capes = search_store(StoreSort::Popularity, Some(CosmeticType::Cape), 100);
         assert_eq!(capes.len(), 2);
@@ -919,13 +920,14 @@ mod tests {
     fn embedded_art_resolves() {
         for (index, item) in CATALOG.iter().enumerate() {
             let id = ID_BASE + index as i32;
+            let art = vision_assets::card_art(id).expect("card art");
+            assert!(art.starts_with(b"\x89PNG"), "{}", item.id);
+            assert_eq!(png_dimensions(art), Some((256, 256)), "{}", item.id);
             if item.kind == "cape" {
-                let art = vision_assets::card_art(id).expect("cape card art");
-                assert!(art.starts_with(b"\x89PNG"), "{}", item.id);
                 let texture = vision_assets::cape_texture(id).expect("cape texture");
                 assert_eq!(png_dimensions(texture), Some((512, 256)), "{}", item.id);
             } else {
-                assert!(vision_assets::card_art(id).is_none(), "{}", item.id);
+                assert!(vision_assets::cape_texture(id).is_none(), "{}", item.id);
             }
         }
         assert!(download_local("vision://asset/10000").is_some());
