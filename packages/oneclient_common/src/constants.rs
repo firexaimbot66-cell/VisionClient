@@ -17,6 +17,10 @@ pub const META_URL_BASE: &str = "https://data-v2.polyfrost.org";
 pub const TOS_URL: &str = "https://dash.firexcloud.fun/vision-client/terms";
 pub const PRIVACY_URL: &str = "https://dash.firexcloud.fun/vision-client/privacy";
 pub const PLUS_BACKEND_URL: &str = "https://plus.polyfrost.org";
+/// Polyfrost's public site, linked (not embedded) from the Wardrobe: their
+/// free+paid cosmetics are browsed/bought/equipped in-game via Vision Plus,
+/// and their catalog is not redistributed by Vision Client.
+pub const POLYFROST_SITE_URL: &str = "https://polyfrost.org";
 pub const CRASH_DATA_URL: &str =
     "https://raw.githubusercontent.com/Polyfrost/CrashData/refs/heads/main/crashes.json";
 

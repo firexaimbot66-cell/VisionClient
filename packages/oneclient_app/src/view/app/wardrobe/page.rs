@@ -1991,6 +1991,7 @@ const ANCHOR_HEIGHT: f32 = 24.;
 const STORE_LABEL_HEIGHT: f32 = 18.;
 const HEADING_HEIGHT: f32 = 28.;
 const NOTICE_HEIGHT: f32 = 57.;
+const POLYFROST_CARD_HEIGHT: f32 = 96.;
 const INTRO_HEIGHT: f32 = 33.;
 const OVERSCAN: f32 = 480.;
 const MIN_COLUMNS: usize = 4;
@@ -2348,6 +2349,57 @@ fn upload_button(ctx: &GridCtx, kind: &'static str, label_key: &'static str) -> 
         .into_element()
 }
 
+/// Link-out to Polyfrost's own cosmetics: their catalog, prices and checkout
+/// are theirs (browsed/bought/equipped in-game via Vision Plus), so the
+/// Wardrobe lists none of it — it only points at their site and the in-game
+/// menu. No Polyfrost items, prices or assets are copied or unlocked here.
+fn polyfrost_store_card() -> Element {
+    rect()
+        .horizontal()
+        .width(Size::fill())
+        .height(Size::px(POLYFROST_CARD_HEIGHT))
+        .padding(Gaps::new_symmetric(12., 16.))
+        .content(Content::Flex)
+        .cross_align(Alignment::Center)
+        .spacing(12.)
+        .corner_radius(rounded(16.))
+        .border(border_all_color(1., colors::component_border()))
+        .child(
+            rect()
+                .vertical()
+                .width(Size::flex(1.0))
+                .spacing(4.)
+                .child(
+                    label()
+                        .text(t("oneclient.wardrobe.vision_plus.title"))
+                        .width(Size::fill())
+                        .max_lines(1)
+                        .text_overflow(TextOverflow::Ellipsis)
+                        .font_size(text_size(13.))
+                        .font_weight(FontWeight::MEDIUM)
+                        .color(colors::fg_primary()),
+                )
+                .child(
+                    label()
+                        .text(t("oneclient.wardrobe.vision_plus.note"))
+                        .width(Size::fill())
+                        .max_lines(3)
+                        .text_overflow(TextOverflow::Ellipsis)
+                        .font_size(text_size(12.))
+                        .color(colors::fg_secondary()),
+                ),
+        )
+        .child(
+            Button::new()
+                .secondary()
+                .on_press(move |_| {
+                    crate::platform::open_url(oneclient_common::constants::POLYFROST_SITE_URL);
+                })
+                .text(t("oneclient.wardrobe.vision_plus.open_site")),
+        )
+        .into_element()
+}
+
 fn cosmetics_content(ctx: &GridCtx) -> Vec<Block> {
     let data = ctx.data;
     let mut out = Vec::new();
@@ -2357,7 +2409,7 @@ fn cosmetics_content(ctx: &GridCtx) -> Vec<Block> {
         // Store cosmetics (free+paid) live in Vision Plus in-game, bought
         // from Polyfrost; this Wardrobe only serves Vision's own free
         // capes/auras and the player's local uploads.
-        out.push(Block::notice(t("oneclient.wardrobe.vision_plus.note")));
+        out.push(Block::fixed(polyfrost_store_card(), POLYFROST_CARD_HEIGHT));
         out.push(Block::intro(
             t("oneclient.wardrobe.upload.intro").into(),
             Some(
