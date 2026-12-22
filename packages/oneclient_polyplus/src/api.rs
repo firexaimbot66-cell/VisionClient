@@ -382,8 +382,22 @@ pub(crate) async fn json_authorized<T: DeserializeOwned>(
 }
 
 pub async fn fetch_player(account: &MinecraftAccount) -> Result<PlayerCosmetics, PlusError> {
-    // Vision Client: our own free cosmetics, owned by everyone, served locally.
-    Ok(crate::vision::fetch_player(account))
+    // Vision free cosmetics (local) merged with Polyfrost owned cosmetics
+    // (their API, when authed + consented). Polyfrost failure never hides
+    // Vision items.
+    let mut player = crate::vision::fetch_player(account);
+    if let Ok(remote) =
+        json_authorized::<PlayerCosmetics>(account, Method::GET, "/cosmetics/player", None).await
+    {
+        player.cosmetics.extend(remote.cosmetics);
+        player.emotes.extend(remote.emotes);
+        player.equipped.extend(remote.equipped);
+        player.expiring.extend(remote.expiring);
+        if player.particle_color.is_none() {
+            player.particle_color = remote.particle_color;
+        }
+    }
+    Ok(player)
 }
 
 pub async fn set_equipped(
@@ -391,6 +405,18 @@ pub async fn set_equipped(
     changes: &HashMap<BodySlot, Option<i32>>,
 ) -> Result<(), PlusError> {
     crate::vision::set_equipped(account, changes);
+    // Polyfrost ids (and unequips) go to their API so in-game Vision Plus
+    // sees the same outfit. Vision ids are local-only.
+    let remote: HashMap<BodySlot, Option<i32>> = changes
+        .iter()
+        .filter(|(_, id)| id.is_none_or(|id| !crate::vision::is_vision_id(id) && id < crate::vision::UPLOAD_ID_BASE))
+        .map(|(slot, id)| (*slot, *id))
+        .collect();
+    if !remote.is_empty() {
+        let body = serde_json::json!({ "equipped": remote });
+        // Best effort: offline/consent errors must not break local equip.
+        let _ = send_authorized(account, Method::PUT, "/cosmetics/player", Some(&body)).await;
+    }
     Ok(())
 }
 
@@ -744,7 +770,6 @@ impl StoreItem {
     }
 }
 
-#[allow(dead_code)] // Polyfrost store shape, kept for reference
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 struct StoreSearch {
     #[serde(default)]
@@ -763,7 +788,6 @@ pub struct StoreSuggestion {
     pub cover_asset_id: Option<i32>,
 }
 
-#[allow(dead_code)] // Polyfrost store shape, kept for reference
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 struct SuggestResponse {
     #[serde(default)]
@@ -803,7 +827,6 @@ impl BundleInfo {
     }
 }
 
-#[allow(dead_code)] // Polyfrost store shape, kept for reference
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 struct BundleSearch {
     #[serde(default)]
@@ -899,28 +922,69 @@ pub async fn search_store(
     kind: Option<CosmeticType>,
     per_page: u32,
 ) -> Result<Vec<StoreItem>, PlusError> {
-    Ok(crate::vision::search_store(sort, kind, per_page))
+    // Vision free items first, then Polyfrost free+paid catalog from their
+    // public API (runtime data/images only, nothing bundled). Purchases go
+    // through Polyfrost checkout; paid items are never unlocked here.
+    let mut items = crate::vision::search_store(sort, kind, per_page);
+    let mut query = vec![
+        ("page", "1".to_string()),
+        ("nb", per_page.clamp(1, 100).to_string()),
+        ("sort", sort.as_str().to_string()),
+    ];
+    if let Some(kind) = kind
+        && let Ok(serde_json::Value::String(name)) = serde_json::to_value(kind)
+    {
+        query.push(("types", name));
+    }
+    if let Ok(remote) = get_public::<StoreSearch>("/cosmetics/search", &query).await {
+        items.extend(remote.results);
+    }
+    Ok(items)
 }
 
 /// Best store matches for `text` while typing, up to 5
 pub async fn suggest_store(text: &str) -> Result<Vec<StoreSuggestion>, PlusError> {
-    Ok(crate::vision::suggest_store(text))
+    let mut out = crate::vision::suggest_store(text);
+    if let Ok(remote) =
+        get_public::<SuggestResponse>("/cosmetics/suggest", &[("text", text.to_string())]).await
+    {
+        out.extend(remote.cosmetics);
+    }
+    Ok(out)
 }
 
-pub async fn search_bundles(_per_page: u32) -> Result<Vec<BundleInfo>, PlusError> {
-    Ok(crate::vision::search_bundles())
+pub async fn search_bundles(per_page: u32) -> Result<Vec<BundleInfo>, PlusError> {
+    let query = [("nb", per_page.clamp(1, 100).to_string())];
+    match get_public::<BundleSearch>("/bundles/search", &query).await {
+        Ok(remote) => Ok(remote.bundles),
+        Err(_) => Ok(crate::vision::search_bundles()),
+    }
 }
 
-pub async fn store_product_id(_id: i32) -> Result<Option<String>, PlusError> {
-    // Vision cosmetics are free and owned; there is nothing to purchase.
-    Ok(None)
+pub async fn store_product_id(id: i32) -> Result<Option<String>, PlusError> {
+    if crate::vision::is_vision_id(id) || id >= crate::vision::UPLOAD_ID_BASE {
+        // Vision cosmetics are free and owned; nothing to purchase.
+        return Ok(None);
+    }
+    Ok(
+        get_public::<StoreView>(&format!("/cosmetics/view/{id}"), &[])
+            .await?
+            .store_product_id
+            .filter(|product| !product.trim().is_empty()),
+    )
 }
 
 pub async fn create_checkout(
-    _account: &MinecraftAccount,
-    _products: &[String],
+    account: &MinecraftAccount,
+    products: &[String],
 ) -> Result<Checkout, PlusError> {
-    Ok(crate::vision::checkout())
+    // Polyfrost checkout: returns their web purchase URL (opened in browser
+    // by the Wardrobe UI), exactly as upstream OneClient did.
+    let body = serde_json::json!({
+        "player": account.id.hyphenated().to_string(),
+        "products": products,
+    });
+    json_authorized(account, Method::POST, "/v1/checkout/create", Some(&body)).await
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -944,14 +1008,20 @@ pub enum Granted {
 }
 
 pub async fn redeem_gift_code(
-    _account: &MinecraftAccount,
-    _code: &str,
+    account: &MinecraftAccount,
+    code: &str,
 ) -> Result<Vec<Granted>, PlusError> {
-    Ok(crate::vision::redeem())
+    let body = serde_json::json!({ "code": code });
+    json_authorized(account, Method::POST, "/v1/gift-codes/redeem", Some(&body)).await
 }
 
-pub async fn transactions(_account: &MinecraftAccount) -> Result<Vec<Transaction>, PlusError> {
-    Ok(Vec::new())
+pub async fn transactions(account: &MinecraftAccount) -> Result<Vec<Transaction>, PlusError> {
+    let mut list =
+        json_authorized::<Transactions>(account, Method::GET, "/transactions/player", None)
+            .await?
+            .transactions;
+    list.sort_by_key(|entry| std::cmp::Reverse(entry.id));
+    Ok(list)
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
