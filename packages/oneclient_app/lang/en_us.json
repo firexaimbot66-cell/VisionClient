@@ -1906,7 +1906,7 @@
   "oneclient.components.settings_files.select_none": "Select none",
   "oneclient.components.status_bar.mc_auth_down": "Minecraft authentication servers are unreachable. Logging in may fail.",
   "oneclient.components.status_bar.no_internet": "No internet connection.",
-  "oneclient.components.status_bar.polyfrost_down": "Polyfrost services are experiencing issues.",
+  "oneclient.components.status_bar.polyfrost_down": "Polyfrost store services may be unavailable. Vision Client features still work.",
   "oneclient.components.status_bar.sign_in": "Sign in",
   "oneclient.components.status_bar.signed_out": "You have been signed out of %s. Sign in again to keep playing.",
   "oneclient.components.status_bar.signed_out_unknown": "You have been signed out of your account. Sign in again to keep playing.",

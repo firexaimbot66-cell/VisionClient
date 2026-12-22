@@ -131,7 +131,9 @@ pub async fn check_service_status(requester: &RequestClient) -> ServiceStatus {
     ServiceStatus {
         online,
         mc_auth_up,
-        polyfrost_up: polyfrost.unwrap_or(false),
+        // A failed status probe is not proof Polyfrost is down; only an
+        // explicit non-operational aggregate state shows the warning.
+        polyfrost_up: polyfrost.unwrap_or(true),
     }
 }
 
