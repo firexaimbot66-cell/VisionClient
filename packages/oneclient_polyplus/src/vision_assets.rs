@@ -10,6 +10,8 @@
 //! back to the placeholder icon. Aura in-game rendering is still the
 //! Minecraft particle definitions in catalog.json, not these icons;
 //! player-uploaded capes/wings are read from disk, not embedded.
+//! 2026-12-22: 11 Finery capes (MIT, V_eno) integrated at ids 10016+;
+//! see vision-cosmetics/THIRD_PARTY_COSMETICS.md.
 
 pub fn card_art(id: i32) -> Option<&'static [u8]> {
     Some(match id {
@@ -29,6 +31,17 @@ pub fn card_art(id: i32) -> Option<&'static [u8]> {
         10013 => include_bytes!("../assets/vision/aura-bubbles.png"),
         10014 => include_bytes!("../assets/vision/aura-glow-dust.png"),
         10015 => include_bytes!("../assets/vision/aura-lightning.png"),
+        10016 => include_bytes!("../assets/vision/cape-finery-azure.png"),
+        10017 => include_bytes!("../assets/vision/cape-finery-crimson.png"),
+        10018 => include_bytes!("../assets/vision/cape-finery-dragon.png"),
+        10019 => include_bytes!("../assets/vision/cape-finery-emerald.png"),
+        10020 => include_bytes!("../assets/vision/cape-finery-enchanter.png"),
+        10021 => include_bytes!("../assets/vision/cape-finery-pharaoh.png"),
+        10022 => include_bytes!("../assets/vision/cape-finery-pirate.png"),
+        10023 => include_bytes!("../assets/vision/cape-finery-totem.png"),
+        10024 => include_bytes!("../assets/vision/cape-finery-void.png"),
+        10025 => include_bytes!("../assets/vision/cape-finery-warden.png"),
+        10026 => include_bytes!("../assets/vision/cape-finery-wither.png"),
         _ => return None,
     })
 }
@@ -37,6 +50,17 @@ pub fn cape_texture(id: i32) -> Option<&'static [u8]> {
     Some(match id {
         10000 => include_bytes!("../assets/vision/cape-cape-katana-ink.png"),
         10001 => include_bytes!("../assets/vision/cape-cape-moonlight-sky.png"),
+        10016 => include_bytes!("../assets/vision/cape-cape-finery-azure.png"),
+        10017 => include_bytes!("../assets/vision/cape-cape-finery-crimson.png"),
+        10018 => include_bytes!("../assets/vision/cape-cape-finery-dragon.png"),
+        10019 => include_bytes!("../assets/vision/cape-cape-finery-emerald.png"),
+        10020 => include_bytes!("../assets/vision/cape-cape-finery-enchanter.png"),
+        10021 => include_bytes!("../assets/vision/cape-cape-finery-pharaoh.png"),
+        10022 => include_bytes!("../assets/vision/cape-cape-finery-pirate.png"),
+        10023 => include_bytes!("../assets/vision/cape-cape-finery-totem.png"),
+        10024 => include_bytes!("../assets/vision/cape-cape-finery-void.png"),
+        10025 => include_bytes!("../assets/vision/cape-cape-finery-warden.png"),
+        10026 => include_bytes!("../assets/vision/cape-cape-finery-wither.png"),
         _ => return None,
     })
 }

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "brand": "Vision Client",
   "note": "Reset 2026-12-21: generated v3 cosmetics removed (see removed-v3/). Only FIRE's Katana Ink + Moonlight Sky capes remain, plus aura definitions using Minecraft's own particle types (no textures). Store cosmetics (free+paid) come from Vision Plus in-game, purchased from Polyfrost - not copied or unlocked here. Players can upload their own cape/wings PNGs locally.",
   "items": [
@@ -298,6 +298,171 @@
         "rise": 0.05,
         "speed": 1.8
       }
+    },
+    {
+      "id": "cape-finery-azure",
+      "name": "Azure Cape",
+      "type": "cape",
+      "description": "Azure Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-azure.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-crimson",
+      "name": "Crimson Cape",
+      "type": "cape",
+      "description": "Crimson Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-crimson.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-dragon",
+      "name": "Dragon Cape",
+      "type": "cape",
+      "description": "Dragon Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-dragon.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-emerald",
+      "name": "Emerald Cape",
+      "type": "cape",
+      "description": "Emerald Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-emerald.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-enchanter",
+      "name": "Enchanter Cape",
+      "type": "cape",
+      "description": "Enchanter Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-enchanter.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-pharaoh",
+      "name": "Pharaoh Cape",
+      "type": "cape",
+      "description": "Pharaoh Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-pharaoh.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-pirate",
+      "name": "Pirate Cape",
+      "type": "cape",
+      "description": "Pirate Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-pirate.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-totem",
+      "name": "Totem Cape",
+      "type": "cape",
+      "description": "Totem Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-totem.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-void",
+      "name": "Void Cape",
+      "type": "cape",
+      "description": "Void Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-void.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-warden",
+      "name": "Warden Cape",
+      "type": "cape",
+      "description": "Warden Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-warden.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-finery-wither",
+      "name": "Wither Cape",
+      "type": "cape",
+      "description": "Wither Cape. Source: Finery / Made by: V_eno (ismaildzf), MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/finery-wither.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
     }
   ]
 }

@@ -195,3 +195,13 @@ files directly from the raw URLs listed per source.
 - Assets actually copied into staging: **0** (blocker above).
   `catalog-staging.json` lists proposed entries with planned paths;
   it is not integrated into the live catalog and nothing was pushed.
+
+## INTEGRATED 2026-12-22 (FIRE approved data processing)
+- Finery 11 capes integrated into Wardrobe catalog (ids cape-finery-*),
+  card art from actual cape front artwork, cape UV textures as-is
+  (512x256). Credit in each item description + MIT notice above.
+- CreatoCapes DROPPED at quality check: 64x64 slim textures, tiny
+  pixel-icon designs — below FIRE's quality bar (pixelated).
+- More Hats / Emotecraft / pau101 Wings / ButterflyWings: staged
+  only — Wardrobe renderer types are cape/aura only; hats/wings/emotes
+  need renderer support before integration. No assets copied for these.

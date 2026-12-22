@@ -157,7 +157,7 @@ pub fn cover_url(id: i32) -> Option<String> {
     let bytes = vision_assets::card_art(id)?;
     // v5: flat cape/aura card art replaced the trapezoid/placeholder covers;
     // a new cache name stops stale v4 covers lingering in the image cache.
-    let name = format!("vision-cosmetic-v6-{id}.png");
+    let name = format!("vision-cosmetic-v7-{id}.png");
     if let Ok(dir) = oneclient_common::paths::local_icons_dir() {
         let path = dir.join(&name);
         if !path.is_file() {
@@ -874,18 +874,18 @@ mod tests {
 
     #[test]
     fn catalog_loads_all_vision_cosmetics() {
-        // v4 reset: FIRE's 2 capes + 14 particle-only auras.
-        assert_eq!(CATALOG.len(), 16);
+        // v4 reset + Finery: FIRE's 2 capes + 11 Finery MIT capes + 14 auras.
+        assert_eq!(CATALOG.len(), 27);
         let all = search_store(StoreSort::Popularity, None, 200);
-        assert_eq!(all.len(), 16);
+        assert_eq!(all.len(), 27);
         assert!(all.iter().all(|item| item.final_price() == Some(0.0)));
         // Every item has flat card art, so no placeholder-icon cards.
         assert_eq!(
             all.iter().filter(|item| item.cover_asset_id.is_some()).count(),
-            16
+            27
         );
         let capes = search_store(StoreSort::Popularity, Some(CosmeticType::Cape), 100);
-        assert_eq!(capes.len(), 2);
+        assert_eq!(capes.len(), 13);
         let auras = search_store(StoreSort::Popularity, Some(CosmeticType::Aura), 100);
         assert_eq!(auras.len(), 14);
         let featured = search_store(StoreSort::Newest, None, 6);
