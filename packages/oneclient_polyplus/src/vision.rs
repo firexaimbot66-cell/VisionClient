@@ -874,20 +874,23 @@ mod tests {
 
     #[test]
     fn catalog_loads_all_vision_cosmetics() {
-        // v4 reset + Finery: FIRE's 2 capes + 11 Finery MIT capes + 14 auras.
-        assert_eq!(CATALOG.len(), 27);
+        // v4 reset + Finery + Chaos: FIRE's 2 capes + 11 Finery MIT capes
+        // + 14 auras + 14 Chaos Client MIT wings.
+        assert_eq!(CATALOG.len(), 41);
         let all = search_store(StoreSort::Popularity, None, 200);
-        assert_eq!(all.len(), 27);
+        assert_eq!(all.len(), 41);
         assert!(all.iter().all(|item| item.final_price() == Some(0.0)));
         // Every item has flat card art, so no placeholder-icon cards.
         assert_eq!(
             all.iter().filter(|item| item.cover_asset_id.is_some()).count(),
-            27
+            41
         );
         let capes = search_store(StoreSort::Popularity, Some(CosmeticType::Cape), 100);
         assert_eq!(capes.len(), 13);
         let auras = search_store(StoreSort::Popularity, Some(CosmeticType::Aura), 100);
         assert_eq!(auras.len(), 14);
+        let wings = search_store(StoreSort::Popularity, Some(CosmeticType::Wings), 100);
+        assert_eq!(wings.len(), 14);
         let featured = search_store(StoreSort::Newest, None, 6);
         assert_eq!(featured.len(), 6);
     }

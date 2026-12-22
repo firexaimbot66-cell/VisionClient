@@ -205,3 +205,60 @@ files directly from the raw URLs listed per source.
 - More Hats / Emotecraft / pau101 Wings / ButterflyWings: staged
   only — Wardrobe renderer types are cape/aura only; hats/wings/emotes
   need renderer support before integration. No assets copied for these.
+
+## INTEGRATED 2026-12-22 (round 2): Chaos Client wings — MIT — 14 wings
+
+- Creator: ChaoscraftSMP. Source: https://github.com/Schuhfinn55/chaos-client
+- License proof (read in repo 2026-12-22): root `LICENSE` = MIT,
+  "Copyright (c) 2025-2026 ChaoscraftSMP", standard grant incl.
+  use/copy/modify/merge/publish/distribute/sublicense/sell, condition:
+  include copyright + permission notice. README states the client is an
+  independent implementation with no foreign designs/logos/texts.
+  No asset exclusion found.
+- Integrated 14 of 26 wing sprites (128x64 PNG, detailed feathered /
+  dragon / butterfly designs; quality-checked on a contact sheet —
+  not 64x32 pixel-icon capes): Angel, Aurora, Butterfly, Crystal,
+  Demon, Fairy, Galaxy, Inferno, Neon, Phoenix, Seraph, Shadow,
+  Tempest, Void (ids wings-chaos-*, catalog ids 10027-10040).
+  Original textures as-is in `vision-cosmetics/assets/wings/chaos-*.png`;
+  Wardrobe card art (256x256, dark bg) generated from the actual sprite
+  in `packages/oneclient_polyplus/assets/vision/wings-chaos-*.png`.
+  Credit in each item description: "Source: Chaos Client / Made by:
+  ChaoscraftSMP, MIT license." In-game wings rendering is the cosmetics
+  mod phase (same status as auras); Wardrobe card/equip works now.
+- MIT notice: Copyright (c) 2025-2026 ChaoscraftSMP. Permission is
+  hereby granted, free of charge, to any person obtaining a copy of
+  this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without
+  limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, subject
+  to including the copyright and permission notices in all copies or
+  substantial portions. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
+  WARRANTY OF ANY KIND.
+
+## Round 2 search — checked and NOT taken (2026-12-22)
+
+- No additional HD cape pack found beyond Finery. GitHub license-filtered
+  search (cape/capes/cosmetics/cloak/wings/hats x MIT/CC0/CC-BY) +
+  Modrinth resourcepack/mod search (cape/cosmetics/elytra/wings/hats).
+- Koi Atelier (hamnnnyy, MIT): 5 capes but 64x32, front art 10x16 px —
+  pixelated, same quality fail as CreatoCapes. Not taken.
+- CosmeticsLite (PunJedi, MIT): 27 capes 64x32 pixel art, several
+  Mojang/creeper/official-cape copies a MIT badge cannot license.
+  Not taken.
+- VoidCapes (pixo2000, CC0): code only, no cape PNGs in repo.
+- Hex (SaaranshDx, MIT): one test/legacy cape only.
+- Luna's Cosmetics (AttackStudios, MIT), Quark's Cosmetics (QuarkOS,
+  MIT), Neoloxal's Cosmetics (MIT): 16-64px pixel hat/wing model
+  textures, no capes, below quality bar / renderer conversion.
+- BuildMC Cosmetics (coding-jona, MIT): single crystal-wings mesh
+  texture, geometry-dependent. Not taken.
+- Skanda-P-R Cape Resource Pack (MIT badge): copies of official
+  Mojang/MINECON capes — not licensable by the repo. Not taken.
+- Quark's Capes (MIT): LabyMod gallery is try-on only, nothing bundled
+  (their README says so). Not taken.
+- Modrinth cape/elytra packs under MIT/CC-BY (Vanilla Collective
+  elytra, Red Hero, Snowy Elytras, Elytra to Crow Wings, emissive
+  Mojang-cape packs): 64x32 elytra recolors or Mojang-cape derivatives.
+  Not taken. Better/Holiday Cosmetics (Modrinth MIT, no source repo /
+  LICENSE file to verify). Tailor (ManufacturingSaw) repo unreachable.

@@ -463,6 +463,216 @@
       ],
       "smooth": true,
       "animated": false
+    },
+    {
+      "id": "wings-chaos-angel",
+      "name": "Angel Wings",
+      "type": "wings",
+      "description": "Angel Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-angel.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-aurora",
+      "name": "Aurora Wings",
+      "type": "wings",
+      "description": "Aurora Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-aurora.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-butterfly",
+      "name": "Butterfly Wings",
+      "type": "wings",
+      "description": "Butterfly Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-butterfly.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-crystal",
+      "name": "Crystal Wings",
+      "type": "wings",
+      "description": "Crystal Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-crystal.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-demon",
+      "name": "Demon Wings",
+      "type": "wings",
+      "description": "Demon Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-demon.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-fairy",
+      "name": "Fairy Wings",
+      "type": "wings",
+      "description": "Fairy Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-fairy.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-galaxy",
+      "name": "Galaxy Wings",
+      "type": "wings",
+      "description": "Galaxy Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-galaxy.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-inferno",
+      "name": "Inferno Wings",
+      "type": "wings",
+      "description": "Inferno Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-inferno.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-neon",
+      "name": "Neon Wings",
+      "type": "wings",
+      "description": "Neon Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-neon.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-phoenix",
+      "name": "Phoenix Wings",
+      "type": "wings",
+      "description": "Phoenix Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-phoenix.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-seraph",
+      "name": "Seraph Wings",
+      "type": "wings",
+      "description": "Seraph Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-seraph.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-shadow",
+      "name": "Shadow Wings",
+      "type": "wings",
+      "description": "Shadow Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-shadow.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-tempest",
+      "name": "Tempest Wings",
+      "type": "wings",
+      "description": "Tempest Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-tempest.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "wings-chaos-void",
+      "name": "Void Wings",
+      "type": "wings",
+      "description": "Void Wings. Source: Chaos Client / Made by: ChaoscraftSMP, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/wings/chaos-void.png",
+      "texture_size": [
+        128,
+        64
+      ],
+      "smooth": true,
+      "animated": false
     }
   ]
 }
