@@ -1,3 +1,4 @@
+pub(crate) mod dedupe;
 mod error;
 pub(crate) mod install;
 mod manager;
@@ -31,7 +32,8 @@ pub(crate) use updates::compare_version_like;
 pub use types::{
     ApplyBundleUpdatesResult, BundleArchive, BundleFile, BundleFileKind, BundleFileType,
     BundleManifest, BundleOptionalPackage, BundlePackageAddition, BundlePackageRemoval,
-    BundlePackageUpdate, BundleUpdateCheckResult, BundleWithUpdateStatus, FileUpdateStatus,
+    BundlePackageUpdate, BundleUpdateCheckResult, BundleWithUpdateStatus, ExternalFileMeta,
+    FileUpdateStatus,
 };
 pub use updates::{
     BUNDLE_APPLY_BUDGET, Prefetches, apply_bundle_updates, apply_bundle_updates_with,

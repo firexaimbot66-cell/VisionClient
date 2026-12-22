@@ -3,6 +3,7 @@ use std::str::FromStr;
 
 use serde::{Deserialize, Serialize};
 
+use oneclient_common::constants::art_url_base;
 use oneclient_common::domain::GameLoader;
 use oneclient_common::version::{VersionKey, format_mc_version};
 
@@ -297,7 +298,10 @@ impl VersionMetadata {
 }
 
 fn art_url(path: &Option<String>, meta_url_base: &str) -> Option<String> {
-    path.as_ref().map(|p| format!("{meta_url_base}{p}"))
+    // Art binaries are not on the VisionMods Pages host yet; see
+    // `oneclient_common::constants::ART_FALLBACK_BASE`.
+    let art_base = art_url_base(meta_url_base);
+    path.as_ref().map(|p| format!("{art_base}{p}"))
 }
 
 impl VersionsManifest {
@@ -495,6 +499,45 @@ mod tests {
         let metadata = manifest.metadata("https://example.test");
         assert_eq!(metadata[0].mc_version(), None);
         assert_eq!(metadata[1].mc_version().as_deref(), Some("26.1.2"));
+    }
+
+    #[test]
+    fn vision_meta_base_resolves_art_on_the_fallback_host() {
+        use oneclient_common::constants::{ART_FALLBACK_BASE, META_URL_BASE};
+
+        let manifest: VersionsManifest = serde_json::from_str(
+            r#"{"clusters":[{"major_version":26,
+                "art":"/oneclient/versions/art/Tiny_Takeover.webp",
+                "entries":[
+                    {"minor_version":1,"patch_version":3,
+                     "art":"/oneclient/versions/art/Chaos_Cubed.webp"},
+                    {"minor_version":1}
+                ]}]}"#,
+        )
+        .expect("should parse");
+
+        let metadata = manifest.metadata(META_URL_BASE);
+        assert_eq!(
+            metadata[0].art_url.as_deref(),
+            Some(
+                format!("{ART_FALLBACK_BASE}/oneclient/versions/art/Tiny_Takeover.webp").as_str()
+            )
+        );
+        assert_eq!(
+            metadata[1].art_url.as_deref(),
+            Some(
+                format!("{ART_FALLBACK_BASE}/oneclient/versions/art/Chaos_Cubed.webp").as_str()
+            )
+        );
+        // Entry without its own art inherits the cluster art, same host.
+        assert_eq!(metadata[2].art_url, metadata[0].art_url);
+
+        // A custom meta base keeps art on itself.
+        let custom = manifest.metadata("https://example.test");
+        assert_eq!(
+            custom[1].art_url.as_deref(),
+            Some("https://example.test/oneclient/versions/art/Chaos_Cubed.webp")
+        );
     }
 
     fn rule(id: &str, from: &str, loader: &str, to: &str) -> RemoteMigration {

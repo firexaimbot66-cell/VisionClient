@@ -157,7 +157,7 @@ pub fn cover_url(id: i32) -> Option<String> {
     let bytes = vision_assets::card_art(id)?;
     // v5: flat cape/aura card art replaced the trapezoid/placeholder covers;
     // a new cache name stops stale v4 covers lingering in the image cache.
-    let name = format!("vision-cosmetic-v5-{id}.png");
+    let name = format!("vision-cosmetic-v6-{id}.png");
     if let Ok(dir) = oneclient_common::paths::local_icons_dir() {
         let path = dir.join(&name);
         if !path.is_file() {

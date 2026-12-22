@@ -30,9 +30,14 @@ pub const POLYPLUS: EssentialPackage = EssentialPackage {
 pub const ESSENTIAL_PACKAGES: &[EssentialPackage] = &[POLYPLUS];
 
 pub fn lookup(provider: ProviderId, package_id: &str) -> Option<&'static EssentialPackage> {
-    ESSENTIAL_PACKAGES
-        .iter()
-        .find(|package| package.provider == provider && package.project_id == package_id)
+    ESSENTIAL_PACKAGES.iter().find(|package| {
+        (package.provider == provider && package.project_id == package_id)
+            // The bundle now ships Poly+ as a GitHub external file whose
+            // package id is `ext:<old project id>` (Vision Plus)
+            || package_id
+                .strip_prefix("ext:")
+                .is_some_and(|id| id == package.project_id)
+    })
 }
 
 #[cfg(test)]
@@ -47,6 +52,15 @@ mod tests {
         );
         assert!(lookup(ProviderId::CurseForge, "Iw9mZi4a").is_none());
         assert!(lookup(ProviderId::Local, "Iw9mZi4a").is_none());
+    }
+
+    #[test]
+    fn the_github_vision_plus_copy_is_essential_too() {
+        assert_eq!(
+            lookup(ProviderId::Local, "ext:Iw9mZi4a").map(|p| p.name),
+            Some("Poly+")
+        );
+        assert!(lookup(ProviderId::Local, "ext:SomethingElse").is_none());
     }
 
     #[test]

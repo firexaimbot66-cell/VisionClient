@@ -99,13 +99,24 @@ impl BundleFile {
         Some(format!("https://github.com/{owner}/{repo}"))
     }
 
-    pub fn display_name(&self) -> String {
+    /// The name the bundle itself gives this file (e.g. "Vision Blur" for a
+    /// jar whose own metadata still says "PolyBlur"), if it gives one.
+    /// Listings prefer it over jar/provider metadata.
+    pub fn override_name(&self) -> Option<&str> {
         if let BundleFileKind::External {
             meta: Some(meta), ..
         } = &self.kind
             && let Some(name) = &meta.name
+            && !name.trim().is_empty()
         {
-            return name.clone();
+            return Some(name);
+        }
+        None
+    }
+
+    pub fn display_name(&self) -> String {
+        if let Some(name) = self.override_name() {
+            return name.to_string();
         }
         let from_path = self.path.rsplit('/').next().filter(|s| !s.is_empty());
         if let Some(name) = from_path {

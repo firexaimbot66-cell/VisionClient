@@ -257,6 +257,11 @@ pub fn bundle_packages(
                 file.hidden,
                 opted_in,
             );
+            // The bundle's own name for the file (Vision Blur) wins over
+            // cached jar/provider metadata (PolyBlur)
+            if let Some(name) = file.override_name() {
+                row.name = strip_formatting(name);
+            }
             row.advanced = advanced;
             row.deleted = opted_in
                 && !enabled
@@ -268,8 +273,12 @@ pub fn bundle_packages(
     }
 
     for info in &content {
-        let in_bundle = info.project_id.as_deref().is_some_and(|p| seen.contains(p))
-            || seen.contains(&info.hash);
+        // A bundle file that moved to a GitHub external file keeps its old
+        // project id as `ext:<project id>`; the superseded provider copy
+        // is the same package, not a second loose mod
+        let in_bundle = info.project_id.as_deref().is_some_and(|p| {
+            seen.contains(p) || seen.contains(&format!("ext:{p}"))
+        }) || seen.contains(&info.hash);
         if in_bundle {
             continue;
         }
@@ -409,6 +418,25 @@ pub(crate) fn make_row(
         added_at: installed_info.and_then(|i| i.added_at.clone()),
         published_at: installed_info.and_then(|i| i.published_at.clone()),
     }
+}
+
+/// An essential package counts as turned off only when every copy of it
+/// is off: a disabled superseded Poly+ jar next to an enabled Vision Plus
+/// copy is a duplicate awaiting cleanup, not a turned-off essential.
+fn disabled_essential_names(items: &[PackageEntry]) -> Vec<&'static str> {
+    let mut names: Vec<&'static str> = Vec::new();
+    for package in items.iter().filter(|package| !package.enabled) {
+        let Some(essential) = package.essential else {
+            continue;
+        };
+        let another_copy_on = items
+            .iter()
+            .any(|other| other.enabled && other.essential == Some(essential));
+        if !another_copy_on && !names.contains(&essential.name) {
+            names.push(essential.name);
+        }
+    }
+    names
 }
 
 pub(super) fn noun_one(content_type: ContentType) -> &'static str {
@@ -760,12 +788,11 @@ impl Component for PackageManager {
         let card_layout = CardLayout::from(*layout.read());
 
         let bisecting = self.bisecting;
-        let disabled_essentials: Vec<&'static str> = items
-            .iter()
-            .filter(|_| !bisecting)
-            .filter(|package| !package.enabled)
-            .filter_map(|package| package.essential.map(|essential| essential.name))
-            .collect();
+        let disabled_essentials: Vec<&'static str> = if bisecting {
+            Vec::new()
+        } else {
+            disabled_essential_names(&items)
+        };
 
         let tabs = build_tabs(&self.categories, &items, hidden);
         let active_idx = (*active.read()).min(tabs.len().saturating_sub(1));
@@ -1052,7 +1079,9 @@ impl Component for PackageManager {
 mod tests {
     use super::*;
     use crate::view::onboarding::test_support::{archive, file};
-    use oneclient_core::{BundleFile, FileUpdateStatus};
+    use oneclient_content::bundles::ExternalFileMeta;
+    use oneclient_content::packages::types::ExternalFile;
+    use oneclient_core::{BundleFile, BundleFileKind, BundleFileType, FileUpdateStatus};
 
     fn bundle(category: &str, opted_in: bool, files: Vec<BundleFile>) -> BundleWithUpdateStatus {
         BundleWithUpdateStatus {
@@ -1257,6 +1286,81 @@ mod tests {
             bundled_delete_action(installed, 1),
             Some(ClusterAction::SetBundlePackageRemoved { removed: true, .. })
         ));
+    }
+
+    #[test]
+    fn bundle_override_name_wins_and_the_superseded_copy_is_not_listed_twice() {
+        let vision_blur = BundleFile {
+            enabled: true,
+            hidden: false,
+            path: "mods/polyblur-2.2.12+26.2.jar".to_string(),
+            size: 1,
+            file_type: BundleFileType::Normal,
+            kind: BundleFileKind::External {
+                file: ExternalFile {
+                    name: "polyblur-2.2.12+26.2.jar".to_string(),
+                    url: "https://github.com/example/VisionMods/releases/download/mods/polyblur.jar"
+                        .to_string(),
+                    sha1: "visionblursha1".to_string(),
+                    size: 1,
+                    content_type: ContentType::Mod,
+                },
+                id: Some("ext:xT45UG5o".to_string()),
+                meta: Some(ExternalFileMeta {
+                    name: Some("Vision Blur".to_string()),
+                    ..Default::default()
+                }),
+            },
+        };
+        let bundles = [bundle("QoL", true, vec![vision_blur])];
+        let mut new_copy = installed_off("visionblursha1");
+        new_copy.enabled = true;
+        let mut old_copy = installed_off("oldblursha1");
+        old_copy.provider = Some(ProviderId::Modrinth);
+        old_copy.project_id = Some("xT45UG5o".to_string());
+        old_copy.display_name = Some("PolyBlur".to_string());
+        let meta = PackageMetaMap::from([(
+            (ProviderId::Local, "visionblursha1".to_string()),
+            CachedPackageMeta {
+                provider: ProviderId::Local,
+                project_id: "visionblursha1".to_string(),
+                name: "PolyBlur".to_string(),
+                summary: String::new(),
+                author: String::new(),
+                icon_url: None,
+            },
+        )]);
+        let rows = bundle_packages(
+            vec![new_copy, old_copy],
+            &bundles,
+            &HashMap::new(),
+            &meta,
+            &HashSet::new(),
+            ContentType::Mod,
+        );
+        assert_eq!(rows.len(), 1, "the old Modrinth copy is the same package");
+        assert_eq!(rows[0].name, "Vision Blur");
+        assert!(rows[0].enabled);
+    }
+
+    #[test]
+    fn essential_warning_needs_every_copy_off() {
+        let essential = crate::essential::lookup(ProviderId::Modrinth, "Iw9mZi4a");
+        let mut old_off = entry("old-polyplus", "");
+        old_off.essential = essential;
+        old_off.enabled = false;
+        let mut vision_on = entry("ext:Iw9mZi4a", "");
+        vision_on.essential = crate::essential::lookup(ProviderId::Local, "ext:Iw9mZi4a");
+        vision_on.enabled = true;
+        assert!(disabled_essential_names(&[old_off.clone(), vision_on]).is_empty());
+
+        let mut vision_off = entry("ext:Iw9mZi4a", "");
+        vision_off.essential = essential;
+        vision_off.enabled = false;
+        assert_eq!(
+            disabled_essential_names(&[old_off, vision_off]),
+            ["Poly+"]
+        );
     }
 
     fn entry(name: &str, author: &str) -> PackageEntry {

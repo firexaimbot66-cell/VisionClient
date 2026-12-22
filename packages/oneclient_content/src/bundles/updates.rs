@@ -836,6 +836,16 @@ pub async fn apply_bundle_updates_with(
         }
     }
 
+    // A file that moved from a provider project to a GitHub external file
+    // arrives as an addition under a new package id, so its old copy is
+    // never matched as an update or a removal; drop it by mod id instead.
+    if let Ok(archives) = &archives
+        && let Err(err) =
+            crate::bundles::dedupe::dedupe_bundle_duplicates(cluster_id, archives, ctx).await
+    {
+        tracing::warn!(cluster_id, error = %format!("{err:#}"), "duplicate mod cleanup failed");
+    }
+
     let applied_something =
         !result.updates_applied.is_empty() || !result.additions_applied.is_empty();
     result.optional_available =

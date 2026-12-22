@@ -538,6 +538,7 @@ pub async fn install_bundle(
         None,
     )
     .await?;
+    crate::bundles::dedupe::dedupe_bundle_duplicates(cluster_id, &archives, ctx).await?;
     restore_needed_hidden_libraries(cluster_id, &archives, ctx).await?;
     Ok(installed)
 }
@@ -1645,6 +1646,7 @@ pub async fn install_cluster_bundles(
             "installed bundle files"
         );
     }
+    crate::bundles::dedupe::dedupe_bundle_duplicates(cluster_id, &archives, ctx).await?;
     restore_needed_hidden_libraries(cluster_id, &archives, ctx).await
 }
 

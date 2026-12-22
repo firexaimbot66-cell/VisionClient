@@ -1,5 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
+use oneclient_common::constants::art_url_base;
 use oneclient_common::version::{VersionKey, parse_mc_version};
 
 const DEFAULT_ART_KEY: &str = "default";
@@ -18,9 +19,12 @@ impl VersionArts {
     #[must_use]
     pub fn new(manifest: &ArtsManifest, meta_url_base: &str) -> Self {
         let mut arts = Self::default();
+        // Art binaries are not on the VisionMods Pages host yet; see
+        // `oneclient_common::constants::ART_FALLBACK_BASE`.
+        let art_base = art_url_base(meta_url_base);
 
         for (version, path) in manifest {
-            let url = format!("{meta_url_base}{path}");
+            let url = format!("{art_base}{path}");
 
             if version == DEFAULT_ART_KEY {
                 arts.default = Some(url);
@@ -235,6 +239,26 @@ mod tests {
                 "https://example.invalid/art/combat.webp",
                 "https://example.invalid/art/dirt.webp",
             ]
+        );
+    }
+
+    #[test]
+    fn vision_meta_base_resolves_art_on_the_fallback_host() {
+        use oneclient_common::constants::{ART_FALLBACK_BASE, META_URL_BASE};
+
+        let arts = VersionArts::new(&manifest(), META_URL_BASE);
+        assert_eq!(
+            arts.specific_art_url(Some(26), Some((1, Some(3)))).as_deref(),
+            Some(format!("{ART_FALLBACK_BASE}/art/chaos.webp").as_str())
+        );
+        assert_eq!(
+            arts.fallback_art_url(None).as_deref(),
+            Some(format!("{ART_FALLBACK_BASE}/art/dirt.webp").as_str())
+        );
+        assert!(
+            arts.gallery()
+                .iter()
+                .all(|url| url.starts_with(ART_FALLBACK_BASE))
         );
     }
 
