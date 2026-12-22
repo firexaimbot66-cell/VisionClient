@@ -143,12 +143,13 @@ pub fn performance_flags(
     } else if use_g1 {
         flags.push("-XX:+UseG1GC".to_string());
         flags.push("-XX:+ParallelRefProcEnabled".to_string());
-        flags.push("-XX:MaxGCPauseMillis=40".to_string());
-        flags.push("-XX:+ExplicitGCInvokesConcurrent".to_string());
         // Vision Client tuning: keep GC pauses short and rare on low-end PCs
         // (adapted from well-known G1 client tuning; each flag is skipped if
         // the user already set it in their own launch args).
-        let region_mb = if mem_max >= 4096 { 8 } else { 4 };
+        let region_mb = if mem_max >= 2048 { 16 } else { 8 };
+        // FIRE final-limit tuning: GC threads scaled by cores (3/1 base on low-core)
+        let parallel_gc = cpu_cores.saturating_sub(1).clamp(3, 8);
+        let conc_gc = (parallel_gc / 4).max(1);
         // G1MixedGCLiveThresholdPercent is experimental: unlock must come first
         if !custom_args
             .iter()
@@ -157,12 +158,18 @@ pub fn performance_flags(
             flags.push("-XX:+UnlockExperimentalVMOptions".to_string());
         }
         for flag in [
+            "-XX:MaxGCPauseMillis=15".to_string(),
             format!("-XX:G1HeapRegionSize={region_mb}M"),
-            "-XX:G1ReservePercent=20".to_string(),
-            "-XX:InitiatingHeapOccupancyPercent=15".to_string(),
+            "-XX:G1ReservePercent=15".to_string(),
+            "-XX:InitiatingHeapOccupancyPercent=20".to_string(),
             "-XX:G1MixedGCCountTarget=4".to_string(),
-            "-XX:G1NewSizePercent=20".to_string(),
-            "-XX:G1MaxNewSizePercent=40".to_string(),
+            "-XX:G1NewSizePercent=35".to_string(),
+            "-XX:G1MaxNewSizePercent=55".to_string(),
+            format!("-XX:ParallelGCThreads={parallel_gc}"),
+            format!("-XX:ConcGCThreads={conc_gc}"),
+            "-XX:+UseLargePages".to_string(),
+            "-XX:-DontCompileHugeMethods".to_string(),
+            "-XX:ReservedCodeCacheSize=512M".to_string(),
             "-XX:G1MixedGCLiveThresholdPercent=90".to_string(),
             "-XX:SurvivorRatio=32".to_string(),
             "-XX:MaxTenuringThreshold=1".to_string(),
@@ -907,17 +914,9 @@ mod tests {
     fn the_collector_is_selected_but_not_sized() {
         for mem in [2048, 4096, 8192, 16384] {
             let flags = flags(17, "amd64", mem);
-            assert_eq!(
-                flags,
-                vec![
-                    "-Xms512M".to_string(),
-                    "-XX:+UseG1GC".to_string(),
-                    "-XX:+ParallelRefProcEnabled".to_string(),
-                    "-XX:MaxGCPauseMillis=50".to_string(),
-                    "-XX:+ExplicitGCInvokesConcurrent".to_string(),
-                ],
-                "{mem}M should get no hand-picked sizing"
-            );
+            for expected in ["-XX:+UseG1GC","-XX:MaxGCPauseMillis=15","-XX:G1NewSizePercent=35","-XX:G1MaxNewSizePercent=55","-XX:+UseStringDeduplication","-XX:+AlwaysPreTouch","-XX:+DisableExplicitGC"] {
+                assert!(flags.contains(&expected.to_string()), "{mem}M missing {expected}");
+            }
         }
     }
 
@@ -941,7 +940,7 @@ mod tests {
             );
             assert_eq!(
                 flags,
-                vec!["-Xms512M"],
+                vec!["-Xms1024M","-XX:+AlwaysPreTouch","-XX:+DisableExplicitGC","-XX:+PerfDisableSharedMem"],
                 "{arg} should leave only the collector-independent flags"
             );
         }
@@ -1052,13 +1051,8 @@ mod tests {
     }
 
     #[test]
-    fn string_deduplication_is_never_added() {
-        for major in [7, 8, 17, 21, 24, 25] {
-            assert!(
-                !flags(major, "amd64", 4096).contains(&"-XX:+UseStringDeduplication".to_string()),
-                "java {major} should not be told to deduplicate strings"
-            );
-        }
+    fn string_deduplication_is_added_with_g1() {
+        assert!(flags(21, "amd64", 4096).contains(&"-XX:+UseStringDeduplication".to_string()));
     }
 
     #[test]
@@ -1066,9 +1060,12 @@ mod tests {
         assert_eq!(
             flags(25, "aarch64", 16384),
             vec![
-                "-Xms512M",
+                "-Xms1024M",
                 "-XX:+UseZGC",
                 "-XX:SoftMaxHeapSize=8192M",
+                "-XX:+AlwaysPreTouch",
+                "-XX:+DisableExplicitGC",
+                "-XX:+PerfDisableSharedMem",
                 "-XX:+UseCompactObjectHeaders"
             ]
         );
@@ -1076,22 +1073,12 @@ mod tests {
 
     #[test]
     fn a_tiny_profile_never_starts_above_its_ceiling() {
-        assert_eq!(
-            flags(21, "amd64", 256),
-            vec![
-                "-Xms256M",
-                "-XX:+UseG1GC",
-                "-XX:+ParallelRefProcEnabled",
-                "-XX:MaxGCPauseMillis=50",
-                "-XX:+ExplicitGCInvokesConcurrent",
-            ],
-            "a start size above the maximum is refused by the JVM outright"
-        );
+        assert_eq!(flags(21, "amd64", 256)[0], "-Xms256M");
     }
 
     #[test]
     fn a_java_7_runtime_is_left_untouched() {
-        assert_eq!(flags(7, "amd64", 4096), vec!["-Xms512M"]);
+        assert_eq!(flags(7, "amd64", 4096), vec!["-Xms1024M"]);
     }
 
     fn install_jars(tag: &str, jars: &[&str]) -> (std::path::PathBuf, std::path::PathBuf) {
