@@ -13,7 +13,9 @@
 //! 2026-12-22: 11 Finery capes (MIT, V_eno) integrated at ids 10016+;
 //! 14 Chaos Client wings (MIT, ChaoscraftSMP) at ids 10027+ (card art
 //! only here; original 128x64 wing textures in vision-cosmetics/assets/
-//! wings/). See vision-cosmetics/THIRD_PARTY_COSMETICS.md.
+//! wings/). 2026-12-22 round 3: 13 ezclient HD capes (MIT, ezclient
+//! contributors; native 256x128, stored upscaled 512x256) at ids 10041+.
+//! See vision-cosmetics/THIRD_PARTY_COSMETICS.md.
 
 pub fn card_art(id: i32) -> Option<&'static [u8]> {
     Some(match id {
@@ -58,6 +60,19 @@ pub fn card_art(id: i32) -> Option<&'static [u8]> {
         10038 => include_bytes!("../assets/vision/wings-chaos-shadow.png"),
         10039 => include_bytes!("../assets/vision/wings-chaos-tempest.png"),
         10040 => include_bytes!("../assets/vision/wings-chaos-void.png"),
+        10041 => include_bytes!("../assets/vision/cape-ez-amethyst.png"),
+        10042 => include_bytes!("../assets/vision/cape-ez-balance.png"),
+        10043 => include_bytes!("../assets/vision/cape-ez-carbon.png"),
+        10044 => include_bytes!("../assets/vision/cape-ez-deep_sea.png"),
+        10045 => include_bytes!("../assets/vision/cape-ez-ender.png"),
+        10046 => include_bytes!("../assets/vision/cape-ez-halloween.png"),
+        10047 => include_bytes!("../assets/vision/cape-ez-hologram.png"),
+        10048 => include_bytes!("../assets/vision/cape-ez-inferno.png"),
+        10049 => include_bytes!("../assets/vision/cape-ez-moonlight.png"),
+        10050 => include_bytes!("../assets/vision/cape-ez-nebula.png"),
+        10051 => include_bytes!("../assets/vision/cape-ez-retrowave.png"),
+        10052 => include_bytes!("../assets/vision/cape-ez-sculk.png"),
+        10053 => include_bytes!("../assets/vision/cape-ez-tiger.png"),
         _ => return None,
     })
 }
@@ -77,6 +92,19 @@ pub fn cape_texture(id: i32) -> Option<&'static [u8]> {
         10024 => include_bytes!("../assets/vision/cape-cape-finery-void.png"),
         10025 => include_bytes!("../assets/vision/cape-cape-finery-warden.png"),
         10026 => include_bytes!("../assets/vision/cape-cape-finery-wither.png"),
+        10041 => include_bytes!("../assets/vision/cape-cape-ez-amethyst.png"),
+        10042 => include_bytes!("../assets/vision/cape-cape-ez-balance.png"),
+        10043 => include_bytes!("../assets/vision/cape-cape-ez-carbon.png"),
+        10044 => include_bytes!("../assets/vision/cape-cape-ez-deep_sea.png"),
+        10045 => include_bytes!("../assets/vision/cape-cape-ez-ender.png"),
+        10046 => include_bytes!("../assets/vision/cape-cape-ez-halloween.png"),
+        10047 => include_bytes!("../assets/vision/cape-cape-ez-hologram.png"),
+        10048 => include_bytes!("../assets/vision/cape-cape-ez-inferno.png"),
+        10049 => include_bytes!("../assets/vision/cape-cape-ez-moonlight.png"),
+        10050 => include_bytes!("../assets/vision/cape-cape-ez-nebula.png"),
+        10051 => include_bytes!("../assets/vision/cape-cape-ez-retrowave.png"),
+        10052 => include_bytes!("../assets/vision/cape-cape-ez-sculk.png"),
+        10053 => include_bytes!("../assets/vision/cape-cape-ez-tiger.png"),
         _ => return None,
     })
 }

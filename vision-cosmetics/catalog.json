@@ -673,6 +673,201 @@
       ],
       "smooth": true,
       "animated": false
+    },
+    {
+      "id": "cape-ez-amethyst",
+      "name": "Amethyst Cape",
+      "type": "cape",
+      "description": "Amethyst Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-amethyst.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-balance",
+      "name": "Balance Cape",
+      "type": "cape",
+      "description": "Balance Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-balance.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-carbon",
+      "name": "Carbon Cape",
+      "type": "cape",
+      "description": "Carbon Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-carbon.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-deep_sea",
+      "name": "Deep Sea Cape",
+      "type": "cape",
+      "description": "Deep Sea Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-deep_sea.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-ender",
+      "name": "Ender Cape",
+      "type": "cape",
+      "description": "Ender Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-ender.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-halloween",
+      "name": "Halloween Cape",
+      "type": "cape",
+      "description": "Halloween Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-halloween.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-hologram",
+      "name": "Hologram Cape",
+      "type": "cape",
+      "description": "Hologram Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-hologram.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-inferno",
+      "name": "Inferno Cape",
+      "type": "cape",
+      "description": "Inferno Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-inferno.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-moonlight",
+      "name": "Moonlight Cape",
+      "type": "cape",
+      "description": "Moonlight Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-moonlight.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-nebula",
+      "name": "Nebula Cape",
+      "type": "cape",
+      "description": "Nebula Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-nebula.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-retrowave",
+      "name": "Retrowave Cape",
+      "type": "cape",
+      "description": "Retrowave Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-retrowave.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-sculk",
+      "name": "Sculk Cape",
+      "type": "cape",
+      "description": "Sculk Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-sculk.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
+    },
+    {
+      "id": "cape-ez-tiger",
+      "name": "Tiger Cape",
+      "type": "cape",
+      "description": "Tiger Cape. Source: ezclient / Made by: ezclient contributors, MIT license.",
+      "price": 0,
+      "free": true,
+      "texture": "assets/capes/ez-tiger.png",
+      "texture_size": [
+        512,
+        256
+      ],
+      "smooth": true,
+      "animated": false
     }
   ]
 }

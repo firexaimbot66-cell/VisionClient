@@ -262,3 +262,81 @@ files directly from the raw URLs listed per source.
   Mojang-cape packs): 64x32 elytra recolors or Mojang-cape derivatives.
   Not taken. Better/Holiday Cosmetics (Modrinth MIT, no source repo /
   LICENSE file to verify). Tailor (ManufacturingSaw) repo unreachable.
+
+## INTEGRATED 2026-12-22 (round 3): ezclient HD capes — MIT — 13 capes
+
+- Creator: ezclient contributors. Source:
+  https://github.com/ezclient/ezclient (backend/textures/capes/)
+- License proof (read in repo 2026-12-22): root `LICENSE` = MIT,
+  "Copyright (c) 2026 ezclient contributors", standard grant incl.
+  use/copy/modify/merge/publish/distribute/sublicense/sell, condition:
+  include copyright + permission notice. README License section:
+  "The source code is released under the MIT License: you may use,
+  change and share it, also in your own projects, as long as the
+  license text stays included." Exclusion: "The ezclient name and
+  logos (branding/, the logo images in docs/, launcher/assets/ and
+  the mod's textures/gui/) are not part of that license." Cape
+  textures under backend/ are not in the exclusion; the three
+  ez-branded capes (ezclient, ezclient_gold, ez_neon) were skipped
+  anyway to stay clear of the name/logo carve-out.
+- Inventory: 43 capes, 19 HD at 256x128, rest 64x32 pixel (dropped).
+  Quality-checked all 19 HD fronts on a contact sheet. Integrated 13
+  (ids cape-ez-*, catalog ids 10041-10053): Amethyst, Balance, Carbon,
+  Deep Sea, Ender, Halloween, Hologram, Inferno, Moonlight, Nebula,
+  Retrowave, Sculk, Tiger. Dropped at quality check: circuit + glitch
+  (pixel/noise patterns), dragon + hexcore + lovestruck (flat
+  repeating patterns), ez_neon (branding exclusion above). Native
+  256x128 textures upscaled 2x Lanczos to the catalog's 512x256 in
+  `vision-cosmetics/assets/capes/ez-*.png`; card art (256x256, dark
+  bg, flat front artwork) generated from the actual texture front
+  (4,4,40x64) in `packages/oneclient_polyplus/assets/vision/cape-ez-*.png`.
+  Credit in each item description: "Source: ezclient / Made by:
+  ezclient contributors, MIT license."
+- MIT notice: Copyright (c) 2026 ezclient contributors. Permission is
+  hereby granted, free of charge, to any person obtaining a copy of
+  this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without
+  limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, subject
+  to including the copyright and permission notices in all copies or
+  substantial portions. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT
+  WARRANTY OF ANY KIND.
+- Catalog after round 3: 54 items (26 capes, 14 auras, 14 wings).
+
+## Round 3 search — checked and NOT taken (2026-12-22)
+
+- Web search (HD cape/cosmetics packs) + GitHub license-filtered repo
+  search (cape/cosmetics/wings/elytra x MIT/CC0/CC-BY) + Modrinth API
+  license-faceted resourcepack search (MIT/CC-BY-4.0/CC0-1.0 x
+  cape/wings/cosmetics/hats/elytra).
+- Finery remainder (MIT, already credited): head/neck/wings textures
+  are 256-1024px UV material swatches (leather/gold/fabric), not
+  standalone artwork — cards would show flat material. Item icons are
+  32x32 pixel. A 12th "breeze" cape appears in a CDN listing and
+  CurseForge's count but 404s on raw main/neoforge-versions — not
+  available as a raw data file. Not taken.
+- Chaos Client remainder (MIT, already credited): 12 unintegrated
+  wings are recolors/outline variants of the 14 integrated (bat,
+  cyber, dragon = flat outlines); 30 hat previews are 96x96 tiny
+  pixel heads. Below quality bar. Not taken.
+- pau101 Wings (MIT, Paul Fulham): entity textures are 64x64 UV
+  pixel art. Below quality bar. Not taken.
+- Velo Client (velo345, MIT, "Copyright (c) 2026 Velo Client
+  Contributors"; NOTICE.md excludes only fonts/icons/codec, no
+  cosmetic exclusion): store cape textures not located in the repo
+  tree (textures/cosmetics holds only aura/emote/shine) — possibly
+  server-side only. Not taken; revisit if paths surface.
+- Torio-Client (CC BY-NC 4.0, 12 capes): NonCommercial — outside the
+  CC0/MIT/CC-BY scope. PolySW packs (CC BY-SA 4.0): ShareAlike —
+  outside scope. Cake's Cosmetic Pack: All Rights Reserved.
+  Cloak of Peace: CC-BY-NC. CobblemonMoreCosmetics/CobbleHats:
+  Pokemon IP. ManePear/Aurora/movie/Twitch cape packs: Mojang/
+  creator-cape derivatives a MIT/CC-BY badge cannot license.
+- Modrinth MIT/CC0 packs with no source repo (Mythic Wings, Animated
+  Cosmetic Wings, Pengu's Pack, Wearable Villager Hats, Animal Hats,
+  Mushroom Hats CC0, Stylized Items): zip-only downloads, no raw
+  PNG/JSON source to verify/fetch per FIRE's data-only rule; elytra
+  retextures among them are also 64x32 pixel. Not taken.
+- Tools/engines with no bundled art (SpriteSkin, Texel, CapePlugin,
+  ReCape, CustomSkinLoader GPL, skinview3d, CustomWings — 0 PNGs in
+  repo, Outfit Atelier garment icons only). Not taken.
